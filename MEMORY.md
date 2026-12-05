@@ -26,6 +26,14 @@ chhote bullets. Poore paragraphs nahi.
 - **Verify:** sandbox mein `pnpm lint` aur `pnpm typecheck` dono clean (exit
   0). `cargo test` sandbox mein run nahi hua (cargo installed nahi) — CI par
   system deps pehle install hote hain, wahan verify hoga.
+- **Follow-up (same day):** pehli fixed CI run mein Lint ✓ Typecheck ✓ pass
+  hue, magar "Rust tests" fail — `build.rs` (`tauri_build::try_build`)
+  `src-tauri/binaries/node-x86_64-unknown-linux-gnu` na milne par panic
+  karta hai. Ye bundled Node sidecar `scripts/fetch-node.mjs` se aata hai
+  (gitignored hai, is liye runner par nahi hota); release workflow ye pehle
+  se karta hai (`pnpm fetch:node`). CI mein "Fetch Node sidecar" step
+  "Rust tests" se pehle add kiya. Sandbox mein verify kiya: fetch se wahi
+  binary stage hoti hai.
 
 ## 2026-12-05 — v1.0.9: NVIDIA model catalog refresh (20 → 16 models)
 

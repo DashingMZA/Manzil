@@ -35,7 +35,7 @@
     "clientDecides": "(Client entscheidet)",
     "forceModel": "Modell erzwingen",
     "debugLogs": "Debug-Logs",
-    "configNote": "Nur API-Key und Modell lassen sich ändern. Alles andere ist zur Build-Zeit fest eingestellt (`src-tauri/src/config.rs`)."
+    "configNote": "Nur API-Key und Modell lassen sich ändern. Alles andere ist zur Build-Zeit fest eingestellt."
   },
   "envSnippet": {
     "title": "Claude Code einrichten",
@@ -70,9 +70,9 @@
     "smallModelHint": "Claude Code fragt für kleine Aufgaben nach einem \"haiku\"-Modell. Leer lassen, um das Hauptmodell zu verwenden.",
     "infoBox": "**Die eigentliche Regel bei der Modellwahl für Claude Code:** Das Modell muss **Function/Tool-Calling** unterstützen. Jede Aktion von Claude Code — eine Datei lesen, bearbeiten, Bash ausführen — ist ein Tool-Call. Ohne Tool-Calling kann das Modell nur reden, nicht handeln. Deshalb steht die Gruppe *Recommended for Claude Code* ganz oben. Embedding-, Sprach- und Bildgenerierungsmodelle eignen sich nicht dafür.",
     "nodeCardTitle": "Node-Laufzeit",
-    "nodeIntro": "Die App bringt ein gebündeltes Node mit (falls beim Build `pnpm fetch:node` ausgeführt wurde) — in dem Fall dieses Feld **leer lassen**, nichts zu installieren. Nur ausfüllen, wenn eine bestimmte/andere Node-Version nötig ist.",
+    "nodeIntro": "Die App bringt ein gebündeltes Node mit — in dem Fall dieses Feld **leer lassen**, nichts zu installieren. Nur ausfüllen, wenn eine bestimmte/andere Node-Version nötig ist.",
     "nodePathLabel": "Eigener Node-Pfad (optional)",
-    "nodePathHint": "Leer lassen: gebündeltes Node (falls vorhanden) oder das `node` aus dem PATH. Der Proxy braucht Node 20+.",
+    "nodePathHint": "Leer lassen: gebündeltes Node (falls vorhanden) oder das `node` aus dem PATH. Der Proxy braucht Node 26+.",
     "browse": "Durchsuchen",
     "check": "Prüfen",
     "checking": "Wird geprüft…",

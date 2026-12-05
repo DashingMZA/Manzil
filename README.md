@@ -378,7 +378,7 @@ UPSTREAM_API_KEY=nvapi-xxx DEFAULT_MODEL=moonshotai/kimi-k3 \
 
 ---
 
-## Zabaan (i18n)
+## Language (i18n)
 
 UI 5 zabaanon mein available hai: English, اردو, Deutsch, العربية, हिन्दी
 (`src/locales/{en,ur,de,ar,hi}.json`). Settings page se select karte hi

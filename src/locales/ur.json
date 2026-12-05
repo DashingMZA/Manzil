@@ -35,7 +35,7 @@
     "clientDecides": "(کلائنٹ خود طے کرتا ہے)",
     "forceModel": "فورس ماڈل",
     "debugLogs": "ڈیبگ لاگز",
-    "configNote": "صرف API key اور ماڈل بدلے جا سکتے ہیں۔ باقی سب بلڈ کے وقت طے ہے (`src-tauri/src/config.rs`)۔"
+    "configNote": "صرف API key اور ماڈل بدلے جا سکتے ہیں۔ باقی سب بلڈ کے وقت طے ہے۔"
   },
   "envSnippet": {
     "title": "Claude Code سیٹ اپ",
@@ -70,9 +70,9 @@
     "smallModelHint": "Claude Code چھوٹے کاموں کے لیے ایک \"haiku\" ماڈل مانگتا ہے۔ خالی چھوڑیں تو مرکزی ماڈل ہی استعمال ہوگا۔",
     "infoBox": "**Claude Code کے لیے ماڈل چننے کا اصل اصول:** ماڈل کو **function / tool calling** سپورٹ کرنی چاہیے۔ Claude Code کا ہر کام — فائل پڑھنا، ایڈٹ کرنا، bash چلانا — ایک tool call ہے۔ tool calling کے بغیر ماڈل صرف بات کر سکتا ہے، کچھ کر نہیں سکتا۔ اسی لیے *Recommended for Claude Code* گروپ سب سے اوپر ہے۔ Embedding، speech اور image-generation ماڈلز اس کام کے نہیں۔",
     "nodeCardTitle": "Node رن ٹائم",
-    "nodeIntro": "ایپ کے ساتھ ایک بنڈلڈ Node بھی آتا ہے (اگر بلڈ کے وقت `pnpm fetch:node` چلایا گیا ہو) — اس صورت میں یہ فیلڈ **خالی ہی رہنے دیں**، کچھ انسٹال کرنے کی ضرورت نہیں۔ یہ فیلڈ صرف تب بھریں جب کوئی مخصوص/الگ Node ورژن استعمال کرنی ہو۔",
+    "nodeIntro": "ایپ کے ساتھ ایک بنڈلڈ Node بھی آتا ہے — اس صورت میں یہ فیلڈ **خالی ہی رہنے دیں**، کچھ انسٹال کرنے کی ضرورت نہیں۔ یہ فیلڈ صرف تب بھریں جب کوئی مخصوص/الگ Node ورژن استعمال کرنی ہو۔",
     "nodePathLabel": "کسٹم Node پاتھ (اختیاری)",
-    "nodePathHint": "خالی چھوڑیں: بنڈلڈ Node (اگر موجود ہے) یا PATH کا `node`۔ پراکسی کو Node 20+ چاہیے۔",
+    "nodePathHint": "خالی چھوڑیں: بنڈلڈ Node (اگر موجود ہے) یا PATH کا `node`۔ پراکسی کو Node 26+ چاہیے۔",
     "browse": "براؤز کریں",
     "check": "چیک کریں",
     "checking": "چیک ہو رہا ہے…",

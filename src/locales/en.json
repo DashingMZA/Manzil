@@ -35,7 +35,7 @@
     "clientDecides": "(client decides)",
     "forceModel": "Force model",
     "debugLogs": "Debug logs",
-    "configNote": "Only the API key and model can be changed. Everything else is fixed at build time (`src-tauri/src/config.rs`)."
+    "configNote": "Only the API key and model can be changed. Everything else is fixed at build time."
   },
   "envSnippet": {
     "title": "Claude Code setup",
@@ -70,9 +70,9 @@
     "smallModelHint": "Claude Code asks for a \"haiku\" model for small tasks. Leave blank to use the main model.",
     "infoBox": "**The real rule for picking a model for Claude Code:** the model must support **function / tool calling**. Every Claude Code action — reading a file, editing it, running bash — is a tool call. Without tool calling the model can only talk, not act. That's why the *Recommended for Claude Code* group is listed first. Embedding, speech, and image-generation models don't qualify.",
     "nodeCardTitle": "Node runtime",
-    "nodeIntro": "The app ships with a bundled Node (if `pnpm fetch:node` was run at build time) — in that case leave this field **blank**, nothing to install. Only fill it in if you need a specific/different Node version.",
+    "nodeIntro": "The app ships with a bundled Node — in that case, leave this field **blank**, nothing to install. Only fill it in if you need a specific/different Node version.",
     "nodePathLabel": "Custom node path (optional)",
-    "nodePathHint": "Leave blank: bundled Node (if staged) or PATH's `node`. The proxy needs Node 20+.",
+    "nodePathHint": "Leave blank: bundled Node (if staged) or PATH's `node`. The proxy needs Node 26+.",
     "browse": "Browse",
     "check": "Check",
     "checking": "Checking…",

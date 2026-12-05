@@ -25,7 +25,7 @@ Next.js static export mode mein chalta hai — koi Node server nahi, koi SSR nah
 Sab kuch client components hain jo Tauri commands `invoke` karte hain.
 
 > **Do alag Node hain, confuse na hon:** `package.json` ka `engines.node
-> >=24` **build machine** ke liye hai (jahan aap `pnpm`/Next.js chalate hain).
+> >=26` **build machine** ke liye hai (jahan aap `pnpm`/Next.js chalate hain).
 > App ke andar jo Node bundle hota hai (sidecar, `pnpm fetch:node` se) uski
 > apni pinned version hai (`scripts/fetch-node.mjs` mein `NODE_VERSION`,
 > abhi 22.14.0) — ye end user ke machine par chalti hai aur upar wali se
@@ -37,7 +37,7 @@ Sab kuch client components hain jo Tauri commands `invoke` karte hain.
 
 ```
 Manzil/
-├── package.json              pnpm, Node >= 24
+├── package.json              pnpm, Node >= 26
 ├── next.config.ts            output: "export"  (Tauri ke liye zaroori)
 ├── tsconfig.json             @/* -> src/*
 ├── eslint.config.mjs

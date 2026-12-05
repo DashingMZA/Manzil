@@ -286,17 +286,18 @@ hai: Claude Code ka har kaam — file read, file edit, bash — ek tool call hai
 Tool calling ke baghair model sirf baatein karega, kuch karega nahi.
 
 **Model list ab hardcoded hai — koi live NVIDIA fetch nahi.** `src/lib/models.ts`
-mein exactly 20 models hain, har ek NVIDIA ke apne code example se verify hua
+mein exactly 16 models hain, har ek NVIDIA ke apne code example se verify hua
 (`proxy.js` ke `MODEL_OVERRIDES` se 1:1 match). Har model ka `agentic` flag
-haath se set hai (koi pattern-matching heuristic nahi):
+haath se set hai (koi pattern-matching heuristic nahi). Last verified
+2026-12-05 (`build.nvidia.com/models` + `integrate.api.nvidia.com/v1/models`):
 
-- **Recommended for Claude Code** — kimi-k3, deepseek-v4.1-flash, glm-5.3,
-  glm-5.3-flash, nemotron-3-super/ultra/3.5-lightning/nano-omni, gpt-oss-20b,
+- **Recommended for Claude Code** — kimi-k3.1-pro, glm-5.3-flash,
+  nemotron-3-ultra/3.5-lightning/3.5-super-vl/3.5-bolt-e4b/nano-omni,
+  mistral-large-4, minimax-m3.1-flash, step-5-preview, inkling-2-small,
   poolside laguna-xs-2.1
-- **Text / General, Vision, Safety** — mistral-nemotron, muse-glimmer,
-  gemma-4-31b-it, llama-3.2 vision, diffusiongemma, ising-calibration, aur
-  3 safety classifiers (llama-guard, nemotron safety-guard, content-safety) —
-  ye Claude Code ke agentic kaam ke liye nahi hain
+- **Vision, Safety** — ising-calibration-1.5-31b, aur 3 safety classifiers
+  (nemoguard topic-control, nemotron safety-guard, content-safety) — ye
+  Claude Code ke agentic kaam ke liye nahi hain
 
 `google/paligemma` aur `nvidia/kumo-relational` jaan-boojh kar list mein nahi
 hain — dono `/v1/chat/completions` use hi nahi karte, is proxy se kaam nahi
@@ -342,20 +343,20 @@ hai (`medium` bhejne par NVIDIA `400` deta hai, production mein confirm hua
 hai), deepseek ke example mein `high` hai. Koi universal scale nahi hai jise
 assume kiya ja sake.
 
-`proxy.js` ke `MODEL_OVERRIDES` object mein 20 models catalogued hain:
+`proxy.js` ke `MODEL_OVERRIDES` object mein 16 models catalogued hain:
 
-- **7 models** ko non-standard shape chahiye (`chat_template_kwargs`,
+- **5 models** ko non-standard shape chahiye (`chat_template_kwargs`,
   `reasoning_budget`, ya dono) — `nemotron-3.5-lightning`, `nemotron-3-ultra`,
-  `nemotron-3-nano-omni-reasoning`, `nemotron-3.5-content-safety`,
-  `diffusiongemma-26b`, `deepseek-v4-flash`, aur `kimi-k3` (top-level).
-- **12 models** reasoning support hi nahi karte (`mode: "none"`) — inhe
+  `nemotron-3.5-super-vl`, `nemotron-3-nano-omni-reasoning`,
+  `nemotron-3.5-content-safety`.
+- **11 models** reasoning support hi nahi karte (`mode: "none"`) — inhe
   koi reasoning field milta hi nahi, chahe global setting kuch bhi ho
-  (`mistral-nemotron`, `glm-5.3`, `gpt-oss-20b`, vision models, guard
-  models, etc.)
+  (`kimi-k3.1-pro`, `glm-5.3-flash`, `laguna-xs-2.1`, `mistral-large-4`,
+  `minimax-m3.1-flash`, `step-5-preview`, `inkling-2-small`,
+  `nemotron-3.5-bolt-e4b`, `ising-calibration`, guard models, etc.)
 
-In 20 models ki reasoning_effort value **hardcoded/fixed hai** — bilkul wahi
-jo NVIDIA ke apne working example mein thi (`reasoningEffortValue: "max"`
-kimi-k3 ke liye, `"high"` deepseek ke liye, waghera). Global
+In 16 models ki request-shape **hardcoded/fixed hai** — bilkul wahi
+jo NVIDIA ke apne working example mein thi. Global
 `REASONING_EFFORT` (config.rs) in models tak pahunchti hi nahi — na cap,
 na koi scale-comparison, kuch bhi nahi. Global setting sirf **uncatalogued
 (naye) models** ke liye matter karti hai, jahan hamare paas model-specific

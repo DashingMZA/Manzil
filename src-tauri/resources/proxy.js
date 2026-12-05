@@ -58,7 +58,7 @@ const UPSTREAM_BASE_URL = (
 
 const UPSTREAM_API_KEY = process.env.UPSTREAM_API_KEY || "";
 
-const DEFAULT_MODEL = process.env.DEFAULT_MODEL || "moonshotai/kimi-k3";
+const DEFAULT_MODEL = process.env.DEFAULT_MODEL || "moonshotai/kimi-k3.1-pro";
 const SMALL_MODEL = process.env.SMALL_MODEL || DEFAULT_MODEL;
 
 const FORCE_DEFAULT_MODEL =
@@ -125,34 +125,15 @@ const VERSION = "3.0.0";
 // guess na karein (Kimi K3 wala bug isi guess se aaya tha).
 
 const MODEL_OVERRIDES = {
-    // ---- top-level reasoning_effort — NVIDIA ke apne example ki fixed value ----
-    // Confirmed error se: "medium" invalid hai, sirf low/high/max chalte
-    // hain. Example khud "max" use karta hai, isay fixed rakha hai.
-    // seed:0 bhi example mein hai — harmless (reproducibility ke liye),
-    // fixed rakha.
-    "moonshotai/kimi-k3": {
-        reasoningEffortValue: "max",
-        seed: 0,
-        maxTokensCeiling: 16384,
-    },
-
-    // deepseek-v4.1-flash — v4-flash-0731 ki jagah naya model id. Naya
-    // NVIDIA example bilkul plain hai (koi reasoning field nahi, sirf
-    // temperature/top_p/max_tokens/stream) — is liye "none" mode, lekin
-    // capacity bohot zyada hai (262144) is liye maxTokensCeiling upar
-    // rakhi.
-    "deepseek-ai/deepseek-v4.1-flash": {
-        mode: "none",
-        maxTokensCeiling: 262144,
-    },
-
     // ---- chat_template_kwargs: {enable_thinking: true} — boolean hai, ----
     // ---- effort scale involved nahi, koi budget bhi nahi ----
-    "google/diffusiongemma-26b-a4b-it": {
+    "nvidia/nemotron-3-ultra-550b-a55b": {
         dropTopLevelReasoningEffort: true,
         chatTemplateKwargs: () => ({ enable_thinking: true }),
     },
-    "nvidia/nemotron-3-ultra-550b-a55b": {
+    // super-vl ka example ultra jaisa hi hai — sirf enable_thinking,
+    // koi budget/effort field nahi.
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": {
         dropTopLevelReasoningEffort: true,
         chatTemplateKwargs: () => ({ enable_thinking: true }),
     },
@@ -190,23 +171,26 @@ const MODEL_OVERRIDES = {
     // example ki value global default (16384) se zyada thi — chhoti
     // example values (512, 1024, 5) ko hard-limit nahi maana, wo sirf
     // demo ke liye task-appropriate default thi, capacity ka proof nahi.
-    "mistralai/mistral-nemotron": { mode: "none" },
-    "meta/muse-glimmer-30b": { mode: "none" },
+    //
+    // kimi-k3.1-pro: Kimi K3 ka successor hai, magar K3 ki fixed values
+    // ("max" + seed:0) yahan NAHI layein — K3.1 Pro ka NVIDIA example
+    // bilkul plain hai (koi reasoning field nahi). Doosre model ki value
+    // guess karna wahi bug hai jo Kimi K3 par production mein hua tha.
+    "moonshotai/kimi-k3.1-pro": { mode: "none" },
     "poolside/laguna-xs-2.1": { mode: "none" },
-    "z-ai/glm-5.3": { mode: "none" },
     "z-ai/glm-5.3-flash": { mode: "none" },
-    "nvidia/nemotron-3-super-120b-a12b": { mode: "none" },
+    // mistral-large-4: description mein reasoning + function calling hai,
+    // magar example plain hai — tool calling proxy ke standard tools
+    // field se hota hai, koi reasoning field nahi bhejte.
+    "mistralai/mistral-large-4-1t-a52b": { mode: "none" },
+    "minimaxai/minimax-m3.1-flash": { mode: "none" },
+    "stepfun-ai/step-5-preview": { mode: "none" },
+    "thinkingmachines/inkling-2-small": { mode: "none" },
+    "nvidia/nemotron-3.5-bolt-e4b": { mode: "none" },
     "nvidia/llama-3.1-nemotron-safety-guard-8b-v3": { mode: "none" },
-    "meta/llama-guard-4-12b": { mode: "none" },
-    "meta/llama-3.2-11b-vision-instruct": { mode: "none" },
-    "meta/llama-3.2-90b-vision-instruct": { mode: "none" },
-    // gemma example seed:0 use karta hai — fixed rakha, harmless.
-    "google/gemma-4-31b-it": { mode: "none", seed: 0 },
+    "nvidia/llama-3.1-nemoguard-8b-topic-control": { mode: "none" },
     // example max_tokens 32768 hai, global se zyada.
     "nvidia/ising-calibration-1.5-31b": { mode: "none", maxTokensCeiling: 32768 },
-    // gpt-oss-20b hamesha reasoning_content deta hai bina kisi request
-    // field ke — ise chhedne ki zaroorat hi nahi.
-    "openai/gpt-oss-20b": { mode: "none" },
 };
 
 function applyModelOverrides(payload) {

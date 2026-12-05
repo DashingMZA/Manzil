@@ -10,6 +10,55 @@ chhote bullets. Poore paragraphs nahi.
 
 ---
 
+## 2026-12-05 — v1.0.9: NVIDIA model catalog refresh (20 → 16 models)
+
+- **Verify sources (2026-12-05):** `build.nvidia.com/models` page (93 models,
+  browser se 4 pages check), `integrate.api.nvidia.com/v1/models` (31 models,
+  live API — proxy asal mein isi ko call karta hai), `build.nvidia.com/models.md`
+  (93 models, llms.txt), aur har naye model ka apna official `.md` page
+  (code example: endpoint + request fields).
+- **12 models NVIDIA se hat gaye — hata diye** (teeno sources mein se kisi mein
+  bhi nahi): `kimi-k3`, `deepseek-v4.1-flash`, `glm-5.3`,
+  `nemotron-3-super-120b-a12b`, `gpt-oss-20b`, `mistral-nemotron`,
+  `muse-glimmer-30b`, `gemma-4-31b-it`, `llama-3.2-11b/90b-vision`,
+  `diffusiongemma-26b-a4b-it`, `llama-guard-4-12b`. Purane model pages par
+  HTTP 200 aata hai (SPA fallback) — is se listing prove nahi hoti, is liye
+  faisla `/v1/models` + `/models` page par base hai.
+- **8 naye add hue:** `kimi-k3.1-pro`, `mistral-large-4-1t-a52b`,
+  `minimax-m3.1-flash`, `step-5-preview`, `inkling-2-small`,
+  `nemotron-3.5-bolt-e4b`, `nemotron-3.5-super-vl-120b-a12b` (ultra jaisa
+  `chat_template_kwargs.enable_thinking`), `llama-3.1-nemoguard-8b-topic-control`
+  (safety). Baaki 7 naye plain example → `mode: "none"` (koi reasoning field
+  nahi). `agentic: true` sirf tool-calling evidence par (NVIDIA description /
+  `/v1/models` metadata / benchmark tool-use).
+- **Kimi K3 ki values carry NAHI ki:** K3.1 Pro ka example plain hai, is liye
+  `reasoning_effort: "max"` + `seed: 0` nahi liye — doosre model ki value guess
+  karna wahi bug hai jo K3 par production mein hua tha. Ab koi catalogued model
+  `reasoningEffortValue` use nahi karta (mechanism code mein maujood hai,
+  future models ke liye).
+- **Default model:** `moonshotai/kimi-k3` → `moonshotai/kimi-k3.1-pro`
+  (`proxy.js` `DEFAULT_MODEL`). `FORCE_DEFAULT_MODEL=true` hai, is liye purana
+  default har request fail kar deta. Jin users ke SQLite mein purana model save
+  hai, unhein Settings mein dobara chunna hoga — code se fix nahi ho sakta.
+- **Jaan-boojh kar add NAHI kiye:** embeddings/rerank, ASR/TTS, image/video gen,
+  OCR, biology, tabular (alag endpoint/shape); `gemma-3-12b/4b-it`,
+  `starcoder2-15b`, `cosmos-reason2-8b` (`/v1/models` mein hain magar build
+  `/models` page par nahi + verify-able code example nahi mila); `ising-1-35b-a3b`
+  aur `cosmos3-nano-reasoner` (build page par hain magar `/v1/models` mein nahi).
+- **Verify kiya:** `node --check proxy.js` OK; script se `models.ts` ↔
+  `MODEL_OVERRIDES` 16/16 match, 12 removed ids dono files se gone, har model
+  par global `reasoning_effort: "medium"` strip hota hai; proxy boot-test
+  (`/tmp` copy — repo ke andar `type: module` ki wajah se `require` fail hota
+  hai, production mein temp file se chalta hai): `/v1/models` aur `/health`
+  `kimi-k3.1-pro` dikhate hain, log mein "model overrides 16 models".
+- **Ek catch jo test ne pakda:** `diffusiongemma` enable_thinking section mein
+  tha, mode-none section mein nahi — pehli edit mein reh gaya tha, 1:1 match
+  script ne pakda, phir hataya. Aage bhi har catalog change ke baad ye script
+  chalana.
+- Version 1.0.8 → **1.0.9** (teeno jagah sync + RELEASES.md entry + README sync).
+
+---
+
 ## 2026-10-13 — v1.0.6: macOS x86_64 sidecar (host vs target)
 
 - **User ne 3 files khud edit kin** (`package.json`, `release.yml`,

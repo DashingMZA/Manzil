@@ -96,6 +96,31 @@ Version numbering: **sequential patch bumps** — 1.0.1, 1.0.2, 1.0.3 ... Har
 release par teeno files (`package.json`, `src-tauri/tauri.conf.json`,
 `src-tauri/Cargo.toml`) mein version exactly same rakhein aur 1 badhayein.
 
+### v1.0.9 — 2026-12-05
+
+- **Model catalog refresh (NVIDIA, 2026-12-05 verify):** `build.nvidia.com/models`
+  (93 models) + `integrate.api.nvidia.com/v1/models` (31 models) + har naye
+  model ka official code example check kar ke catalog **20 → 16 models**
+  (`src/lib/models.ts` aur `proxy.js` ke `MODEL_OVERRIDES` 16/16 match, script
+  se verify + proxy boot-test)
+- **12 models NVIDIA se hat gaye — hata diye:** `kimi-k3`, `deepseek-v4.1-flash`,
+  `glm-5.3`, `nemotron-3-super-120b-a12b`, `gpt-oss-20b`, `mistral-nemotron`,
+  `muse-glimmer-30b`, `gemma-4-31b-it`, `llama-3.2-11b/90b-vision`,
+  `diffusiongemma-26b-a4b-it`, `llama-guard-4-12b`
+- **8 naye models add hue:** `kimi-k3.1-pro` (naya default model),
+  `mistral-large-4-1t-a52b`, `minimax-m3.1-flash`, `step-5-preview`,
+  `inkling-2-small`, `nemotron-3.5-bolt-e4b`, `nemotron-3.5-super-vl-120b-a12b`
+  (ultra jaisa `enable_thinking`), `llama-3.1-nemoguard-8b-topic-control`
+  (safety). Kimi K3 ki `reasoning_effort: "max"` + `seed: 0` values K3.1 Pro
+  par carry NAHI ki gayin — uska NVIDIA example plain hai, guess karna wahi
+  bug hai jo Kimi K3 par hua tha
+- **Default model badla:** `moonshotai/kimi-k3` → `moonshotai/kimi-k3.1-pro`
+  (`proxy.js` ka `DEFAULT_MODEL`; `FORCE_DEFAULT_MODEL=true` hai, is liye
+  purana default har request fail kar deta). **Note:** jin users ke SQLite
+  mein purana model (`kimi-k3` ya koi aur hataya hua model) save hai, unhein
+  Settings mein dobara model chunna hoga
+- README ka model list / overrides section bhi 16-model catalog se sync kiya
+
 ### v1.0.6 — 2026
 
 - **macOS Intel (`x86_64-apple-darwin`) build fix:** `build.rs` ruk jata tha

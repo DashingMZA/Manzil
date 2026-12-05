@@ -10,6 +10,23 @@ chhote bullets. Poore paragraphs nahi.
 
 ---
 
+## 2026-12-05 — CI fix: `test:unit` script kabhi tha hi nahi
+
+- **Masla:** CI har push par fail ho raha tha — step "Unit tests" `pnpm run
+  test:unit` chalata tha, magar `package.json` mein aisi script kabhi thi hi
+  nahi (na `test:unit`, na `test:rust`, na `test:e2e`). Repo mein koi test
+  file, test runner, ya ek bhi Rust `#[test]` bhi nahi hai. Workflow us din
+  se toota tha jis din add hua (PR #9 merge, a106e44) — model update ya locale
+  commits se is ka koi talluq nahi.
+- **Fix (`.github/workflows/ci.yml`):** "Unit tests" ki jagah `pnpm lint` +
+  `pnpm typecheck` steps; "Rust tests" `pnpm run test:rust` ki jagah
+  `cargo test` (working-directory `src-tauri`) — zero tests hain, magar ye
+  poora Rust backend compile kar ke compile breakage pakadta hai. Header
+  comment bhi asal haalat ke mutabiq update kiya.
+- **Verify:** sandbox mein `pnpm lint` aur `pnpm typecheck` dono clean (exit
+  0). `cargo test` sandbox mein run nahi hua (cargo installed nahi) — CI par
+  system deps pehle install hote hain, wahan verify hoga.
+
 ## 2026-12-05 — v1.0.9: NVIDIA model catalog refresh (20 → 16 models)
 
 - **Verify sources (2026-12-05):** `build.nvidia.com/models` page (93 models,

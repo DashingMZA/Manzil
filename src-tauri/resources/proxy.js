@@ -124,6 +124,11 @@ const VERSION = "3.0.0";
 // wahi yahan likhein — kisi doosre model ki value "similar hogi" jaisa
 // guess na karein (Kimi K3 wala bug isi guess se aaya tha).
 
+// Catalog (src/lib/models.ts) ke saath 1:1 — 13 chat-completions models.
+// Jaan-boojh kar NAHI: safety classifiers (content-safety, safety-guard,
+// nemoguard topic-control) — Claude Code ke kaam ke nahi; `cosmos3-nano`
+// aur `kumo-relational` — `/v1/chat/completions` use hi nahi karte
+// (cosmos3-nano ka endpoint `/v1/cosmos/...` hai, image/video generation).
 const MODEL_OVERRIDES = {
     // ---- chat_template_kwargs: {enable_thinking: true} — boolean hai, ----
     // ---- effort scale involved nahi, koi budget bhi nahi ----
@@ -154,17 +159,6 @@ const MODEL_OVERRIDES = {
         maxTokensCeiling: 65536,
     },
 
-    // ---- Safety/moderation classifier — reasoning nahi, feature-config ----
-    // hai: `request_categories: "/categories"` se detailed category
-    // breakdown milta hai (NVIDIA docs se verified), warna sirf verdict.
-    "nvidia/nemotron-3.5-content-safety": {
-        dropTopLevelReasoningEffort: true,
-        chatTemplateKwargs: () => ({
-            enable_thinking: true,
-            request_categories: "/categories",
-        }),
-    },
-
     // ---- Non-reasoning models — NVIDIA ke inke apne example mein koi ----
     // reasoning field kahin nahi hai. Global REASONING_EFFORT bhi in tak
     // nahi pahunchni chahiye. maxTokensCeiling sirf wahan di hai jahan
@@ -186,9 +180,9 @@ const MODEL_OVERRIDES = {
     "minimaxai/minimax-m3.1-flash": { mode: "none" },
     "stepfun-ai/step-5-preview": { mode: "none" },
     "thinkingmachines/inkling-2-small": { mode: "none" },
+    // bolt-e4b chhota edge model hai (4B effective, 66K context) — reasoning
+    // field nahi, aur Claude Code ke liye "Recommended" nahi (models.ts dekhein).
     "nvidia/nemotron-3.5-bolt-e4b": { mode: "none" },
-    "nvidia/llama-3.1-nemotron-safety-guard-8b-v3": { mode: "none" },
-    "nvidia/llama-3.1-nemoguard-8b-topic-control": { mode: "none" },
     // example max_tokens 32768 hai, global se zyada.
     "nvidia/ising-calibration-1.5-31b": { mode: "none", maxTokensCeiling: 32768 },
 };

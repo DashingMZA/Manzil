@@ -1,6 +1,6 @@
 {
   "name": "manzil",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "private": true,
   "description": "Manzil (manzil.bond) \u2014 NVIDIA NIM -> Claude Code proxy, as a desktop app",
   "keywords": [

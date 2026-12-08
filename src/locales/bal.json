@@ -1,0 +1,155 @@
+{
+  "brand": {
+    "name": "Manzil",
+    "tagline": "NVIDIA → Claude Code"
+  },
+  "nav": {
+    "server": "سرور",
+    "settings": "سیٹنگاں",
+    "about": "دربارہ",
+    "donate": "بخشش"
+  },
+  "status": {
+    "running": "چلگ",
+    "stopped": "بند"
+  },
+  "server": {
+    "title": "سرور",
+    "subtitle": "پراکسی ءَ چلا ءُ زندہ لاگاں بِچار۔",
+    "setupWarning": "چہ شروع کنگ ءَ پیش، {settingsLink} ءَ وتی API key ءَ سیٹ کن ءُ یک ماڈل ءِ چیدگ کن۔",
+    "start": "پراکسی شروع کن",
+    "starting": "شروع کنگ ءَ…",
+    "stop": "بند کن",
+    "configTitle": "ترتیب",
+    "listeningOn": "گوکداری ءَ",
+    "upstream": "Upstream",
+    "model": "ماڈل",
+    "smallModel": "کسان ماڈل",
+    "apiKey": "API key",
+    "notSelected": "— چیدگ نہ بُوتگ —",
+    "notSet": "سیٹ نہ بُوتگ",
+    "maxTokens": "بیشترین آؤٹ پُٹ ٹوکن",
+    "reasoningEffort": "دلیل ءِ کوشش",
+    "notSent": "(دیم نہ داتگ)",
+    "temperature": "ٹیمپریچر",
+    "clientDecides": "(کلائنٹ فیصلہ کنت)",
+    "forceModel": "ماڈل ءَ زور کن",
+    "debugLogs": "ڈیبگ لاگاں",
+    "configNote": "بس API key ءُ ماڈل بدل کُت کنت۔ دگر ھر چی بلڈ ءِ وھدے سیٹ بُوتگ۔"
+  },
+  "envSnippet": {
+    "title": "Claude Code ءِ سیٹ اپ",
+    "intro": "وھدی کہ پراکسی چلگ ءَ انت، وتی ٹرمینل ءَ:",
+    "copy": "کاپی کن",
+    "copied": "کاپی بُوت۔",
+    "note": "`ANTHROPIC_API_KEY=\"\"` ضروری انت — نہ بوت، Claude Code پراکسی ءَ نادیدہ کنت ءُ مستقیم Anthropic ءِ گوں کال کنت۔"
+  },
+  "logs": {
+    "title": "لاگاں",
+    "filterAll": "ھرس",
+    "filterInfo": "انفو+",
+    "filterWarn": "وارننگاں+",
+    "filterError": "بس ایرر",
+    "autoScroll": "خودکار سکرول",
+    "clear": "صاف کن",
+    "emptyStopped": "پراکسی اچّ ءَ چلگ نہ بُوتگ۔",
+    "emptyFiltered": "ای لیول ءَ ھچ لاگ نیست۔"
+  },
+  "settings": {
+    "title": "سیٹنگاں",
+    "subtitle": "بس ای دو چیز بدل کنگ بنت — دگر ھر چی بلڈ ءِ وھدے سیٹ بُوتگ۔",
+    "loading": "لوڈ کنگ ءَ…",
+    "apiKeyCardTitle": "NVIDIA API key",
+    "apiKeyLabel": "API key",
+    "apiKeyHint": "build.nvidia.com → Account → API Keys۔ لوکل SQLite فائل ءَ محفوظ بوتگ (ایپ ءِ ڈیٹا فولڈر ءَ)، بغیر انکرپشن ءَ۔",
+    "show": "پیش کن",
+    "hide": "مچ کن",
+    "modelCardTitle": "ماڈل",
+    "mainModelLabel": "بنیادی ماڈل",
+    "smallModelLabel": "کسان / بیک گراؤنڈ ماڈل",
+    "smallModelHint": "Claude Code کسان کاراں واستہ یک \"haiku\" ماڈل ءِ لوٹیت۔ خالی بہ یلہ کہ بنیادی ماڈل استعمال بیت۔",
+    "infoBox": "**Claude Code واستہ ماڈل چیدگ ءِ اصل قاعدہ:** ماڈل ءَ **function / tool calling** ءِ قابلیت بیت۔ Claude Code ءِ ھر کار — فائل ءِ وانگ، اے ءِ بدل کنگ، bash ءِ چلایگ — یک ٹول کال انت۔ ٹول کالنگ بغیر ماڈل بس گپ کنت، کار نہ کنت۔ ھمش انت سبب کہ *Recommended for Claude Code* گروپ اول پیش بوتگ۔ Embedding، speech ءُ image-generation ماڈل اھل نہ اَنت۔",
+    "nodeCardTitle": "Node رن ٹائم",
+    "nodeIntro": "ایپ ءَ گوں یک bundled Node ءَ آتکگ — ای حالت ءَ ای فیلڈ ءَ **خالی** بہ یل، ھچ چیز انسٹال کنگ نہ لوٹیت۔ بس وھدی اے ءَ بھر کن کہ یک خاص/دگر Node ورژن لوٹیت۔",
+    "nodePathLabel": "کسٹم node پاتھ (اختیاری)",
+    "nodePathHint": "خالی بہ یل: bundled Node (اگر staged بیت) یا PATH ءِ `node`۔ پراکسی ءَ Node 26+ لوٹیت۔",
+    "browse": "براؤز کن",
+    "check": "چیک کن",
+    "checking": "چیک کنگ ءَ…",
+    "save": "محفوظ کن",
+    "saved": "محفوظ بُوت۔",
+    "languageCardTitle": "زبان",
+    "languageLabel": "انٹرفیس ءِ زبان",
+    "portCardTitle": "پورٹ",
+    "portLabel": "لوکل پورٹ",
+    "portHint": "ڈیفالٹ {defaultPort} انت۔ اگہ ای پورٹ وتی مشین ءَ دگر چیزے استعمال کنگ ءَ انت، اے ءَ بدل کن۔",
+    "bundledFound": "✓ Bundled Node ملی ({filename}) — ھچ چیز انسٹال کنگ نہ لوٹیت۔",
+    "bundledMissing": "Bundled Node staged نہ بُوتگ (توقع کتگ {filename})۔ بلڈ ءَ پیش `pnpm fetch:node` ءَ چلا، یا ٹھت ءَ یک کسٹم پاتھ بھر کن کہ سسٹم ءَ انسٹال بوتگیں Node استعمال بیت۔",
+    "modelHint": "**{count}** تصدیق بوتگیں ماڈل۔ ایتھ ءَ ھر ماڈل NVIDIA ءِ وتی کار کنوک مثال ءَ چیک بوتگ — ھچ زندہ کیٹلاگ فِیچ نیست۔",
+    "themeCardTitle": "رنگ ءِ تھیم",
+    "themeHint": "ھمے accent رنگ ءَ چیدگ کن کہ سرتاسر ایپ ءَ استعمال بیت۔",
+    "autostartCardTitle": "شروعات",
+    "autostartLabel": "وھدی کہ می کمپیوٹر شروع بیت، Manzil ءَ شروع کن",
+    "autostartHint": "سسٹم ٹرے ءَ مچ بوتہ شروع بیت — ھر وھد ٹرے آئیکون ءَ چہ اے ءَ کھول کن۔"
+  },
+  "modelPicker": {
+    "selectPlaceholder": "— یک ماڈل چیدگ کن —",
+    "savedGroup": "محفوظ بوتگیں"
+  },
+  "about": {
+    "title": "دربارہ",
+    "subtitle": "ایپ ءِ معلومات ءُ اپڈیٹاں۔",
+    "version": "ورژن",
+    "homepage": "ویب سائٹ",
+    "checkUpdates": "اپڈیٹاں چیک کن",
+    "updateNote": "وتی براؤزر ءَ کھول کنت کہ تازہ ترین ورژن چیک کنت۔",
+    "description": "Manzil چہ Claude Code ءَ NVIDIA NIM ماڈلاں لوکل پراکسی ءَ چہ استعمال کنگ ءِ اجازت دنت — ھچ ڈیٹا وتی مشین ءَ چہ دیم نہ روت، ماڈل کالاں سیواک۔",
+    "checking": "چیک کنگ ءَ…",
+    "upToDate": "تو تازہ ترین ورژن ءَ ئے۔",
+    "updateAvailable": "اپڈیٹ {version} دستیاب انت۔",
+    "downloadInstall": "ڈاؤن لوڈ ءُ انسٹال کن",
+    "installing": "ڈاؤن لوڈ ءُ انسٹال کنگ ءَ…",
+    "installed": "انسٹال بُوت — لاگو کنگ واستہ ری سٹارٹ کن۔",
+    "restart": "ھنی ری سٹارٹ کن"
+  },
+  "donate": {
+    "title": "Manzil ءِ مدد کن",
+    "subtitle": "ای مفت ءُ برقرار رکھگ ءَ مدد کن۔",
+    "tabCrypto": "کرپٹو",
+    "tabOther": "دگر",
+    "copyAddress": "ایڈریس کاپی کن",
+    "copied": "کاپی بُوت۔",
+    "notConfigured": "اچّ ءَ سیٹ نہ بُوتگ",
+    "openLink": "کھول",
+    "thankYou": "جاری ترقی ءِ مدد کنگ ءِ واستہ شکر گزار آں!"
+  },
+  "mode": {
+    "label": "ظاہر",
+    "light": "روشن",
+    "dark": "تاریک",
+    "system": "سسٹم"
+  },
+  "contextMenu": {
+    "copy": "کاپی کن"
+  },
+  "themes": {
+    "green": "سبز",
+    "blue": "نیلی",
+    "indigo": "نیلگون",
+    "purple": "جامنی",
+    "pink": "گلابی",
+    "red": "سرخ",
+    "orange": "نارنجی",
+    "yellow": "زرد",
+    "teal": "فیروزی",
+    "cyan": "سیان"
+  },
+  "sidebar": {
+    "collapse": "چید کن",
+    "expand": "پھیل کن"
+  },
+  "tray": {
+    "show": "Manzil ءَ پیش کن",
+    "quit": "Manzil ءَ بند کن"
+  }
+}

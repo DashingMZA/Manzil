@@ -22,7 +22,7 @@
     "stop": "إيقاف",
     "configTitle": "الإعدادات الحالية",
     "listeningOn": "يستمع على",
-    "upstream": "الخادم الأعلى (Upstream)",
+    "upstream": "الخادم الأعلى",
     "model": "النموذج",
     "smallModel": "النموذج الصغير",
     "apiKey": "مفتاح API",
@@ -31,7 +31,7 @@
     "maxTokens": "الحد الأقصى لرموز الإخراج",
     "reasoningEffort": "جهد الاستدلال",
     "notSent": "(لا يُرسل)",
-    "temperature": "درجة الحرارة (Temperature)",
+    "temperature": "درجة الحرارة",
     "clientDecides": "(يحدده العميل)",
     "forceModel": "فرض النموذج",
     "debugLogs": "سجلات التصحيح",
@@ -39,7 +39,7 @@
   },
   "envSnippet": {
     "title": "إعداد Claude Code",
-    "intro": "بعد تشغيل البروكسي، في الطرفية (Terminal):",
+    "intro": "بعد تشغيل البروكسي، في الطرفية:",
     "copy": "نسخ",
     "copied": "تم النسخ.",
     "note": "`ANTHROPIC_API_KEY=\"\"` ضروري — وإلا سيتجاهل Claude Code البروكسي ويتصل مباشرة بـ Anthropic."
@@ -80,7 +80,7 @@
     "saved": "تم الحفظ.",
     "languageCardTitle": "اللغة",
     "languageLabel": "لغة الواجهة",
-    "portCardTitle": "المنفذ (Port)",
+    "portCardTitle": "المنفذ",
     "portLabel": "المنفذ المحلي",
     "portHint": "الافتراضي هو {defaultPort}. غيّره إذا كان هذا المنفذ مستخدَمًا بالفعل على جهازك.",
     "bundledFound": "✓ تم العثور على Node المضمّن ({filename}) — لا حاجة لتثبيت أي شيء.",
@@ -90,7 +90,7 @@
     "themeHint": "اختر لون التمييز المستخدم في التطبيق.",
     "autostartCardTitle": "بدء التشغيل",
     "autostartLabel": "تشغيل Manzil عند بدء تشغيل الكمبيوتر",
-    "autostartHint": "يبدأ مخفيًا في شريط النظام — يمكنك فتحه في أي وقت من أيقونة الصينية."
+    "autostartHint": "يبدأ مخفيًا في شريط النظام — يمكنك فتحه في أي وقت من أيقونة شريط النظام."
   },
   "modelPicker": {
     "selectPlaceholder": "— اختر نموذجًا —",

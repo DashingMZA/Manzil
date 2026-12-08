@@ -1,0 +1,155 @@
+{
+  "brand": {
+    "name": "Manzil",
+    "tagline": "NVIDIA → Claude Code"
+  },
+  "nav": {
+    "server": "Máy chủ",
+    "settings": "Cài đặt",
+    "about": "Giới thiệu",
+    "donate": "Ủng hộ"
+  },
+  "status": {
+    "running": "Đang chạy",
+    "stopped": "Đã dừng"
+  },
+  "server": {
+    "title": "Máy chủ",
+    "subtitle": "Chạy proxy và xem nhật ký trực tiếp.",
+    "setupWarning": "Đặt khóa API và chọn một mô hình trong {settingsLink} trước khi bắt đầu.",
+    "start": "Khởi động proxy",
+    "starting": "Đang khởi động…",
+    "stop": "Dừng",
+    "configTitle": "Cấu hình",
+    "listeningOn": "Đang lắng nghe trên",
+    "upstream": "Máy chủ nguồn",
+    "model": "Mô hình",
+    "smallModel": "Mô hình nhỏ",
+    "apiKey": "Khóa API",
+    "notSelected": "— chưa chọn —",
+    "notSet": "CHƯA ĐẶT",
+    "maxTokens": "Số token đầu ra tối đa",
+    "reasoningEffort": "Mức độ suy luận",
+    "notSent": "(không gửi)",
+    "temperature": "Nhiệt độ",
+    "clientDecides": "(máy khách quyết định)",
+    "forceModel": "Ép dùng mô hình",
+    "debugLogs": "Nhật ký gỡ lỗi",
+    "configNote": "Chỉ khóa API và mô hình là có thể thay đổi. Mọi thứ khác đều cố định tại thời điểm build."
+  },
+  "envSnippet": {
+    "title": "Cài đặt Claude Code",
+    "intro": "Khi proxy đang chạy, trong terminal của bạn:",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép.",
+    "note": "`ANTHROPIC_API_KEY=\"\"` là bắt buộc — nếu không, Claude Code sẽ bỏ qua proxy và gọi trực tiếp tới Anthropic."
+  },
+  "logs": {
+    "title": "Nhật ký",
+    "filterAll": "Tất cả",
+    "filterInfo": "Thông tin+",
+    "filterWarn": "Cảnh báo+",
+    "filterError": "Chỉ lỗi",
+    "autoScroll": "Tự cuộn",
+    "clear": "Xóa",
+    "emptyStopped": "Proxy chưa chạy lần nào.",
+    "emptyFiltered": "Không có nhật ký ở mức này."
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "subtitle": "Chỉ hai thứ này là có thể cấu hình — mọi thứ khác đều cố định tại thời điểm build.",
+    "loading": "Đang tải…",
+    "apiKeyCardTitle": "Khóa API NVIDIA",
+    "apiKeyLabel": "Khóa API",
+    "apiKeyHint": "build.nvidia.com → Tài khoản → API Keys. Lưu trong tệp SQLite cục bộ (trong thư mục dữ liệu của ứng dụng), không mã hóa.",
+    "show": "Hiện",
+    "hide": "Ẩn",
+    "modelCardTitle": "Mô hình",
+    "mainModelLabel": "Mô hình chính",
+    "smallModelLabel": "Mô hình nhỏ / chạy nền",
+    "smallModelHint": "Claude Code yêu cầu mô hình \"haiku\" cho các tác vụ nhỏ. Để trống để dùng mô hình chính.",
+    "infoBox": "**Quy tắc thực sự khi chọn mô hình cho Claude Code:** mô hình phải hỗ trợ **gọi hàm / gọi công cụ (function / tool calling)**. Mọi hành động của Claude Code — đọc tệp, sửa tệp, chạy bash — đều là một lệnh gọi công cụ. Không có khả năng gọi công cụ, mô hình chỉ có thể nói chứ không thể hành động. Đó là lý do nhóm *Recommended for Claude Code* được liệt kê đầu tiên. Các mô hình embedding, giọng nói và tạo ảnh không đủ điều kiện.",
+    "nodeCardTitle": "Môi trường chạy Node",
+    "nodeIntro": "Ứng dụng đi kèm với Node tích hợp — trong trường hợp đó, hãy để trường này **trống**, không cần cài đặt gì. Chỉ điền khi bạn cần một phiên bản Node cụ thể/khác.",
+    "nodePathLabel": "Đường dẫn node tùy chỉnh (tùy chọn)",
+    "nodePathHint": "Để trống: dùng Node tích hợp (nếu có) hoặc `node` trong PATH. Proxy cần Node 26+.",
+    "browse": "Duyệt",
+    "check": "Kiểm tra",
+    "checking": "Đang kiểm tra…",
+    "save": "Lưu",
+    "saved": "Đã lưu.",
+    "languageCardTitle": "Ngôn ngữ",
+    "languageLabel": "Ngôn ngữ giao diện",
+    "portCardTitle": "Cổng",
+    "portLabel": "Cổng cục bộ",
+    "portHint": "Mặc định là {defaultPort}. Hãy đổi nếu cổng đó đã được chương trình khác trên máy của bạn sử dụng.",
+    "bundledFound": "✓ Đã tìm thấy Node tích hợp ({filename}) — không cần cài đặt gì.",
+    "bundledMissing": "Node tích hợp chưa được đưa vào (cần có {filename}). Chạy `pnpm fetch:node` trước khi build, hoặc điền đường dẫn tùy chỉnh bên dưới để dùng Node đã cài trên hệ thống.",
+    "modelHint": "**{count}** mô hình đã xác minh. Mọi mô hình ở đây đều được kiểm tra theo ví dụ thực tế của NVIDIA — không lấy danh mục trực tiếp.",
+    "themeCardTitle": "Chủ đề màu",
+    "themeHint": "Chọn màu nhấn dùng trong toàn bộ ứng dụng.",
+    "autostartCardTitle": "Khởi động",
+    "autostartLabel": "Khởi chạy Manzil khi máy tính khởi động",
+    "autostartHint": "Khởi động ẩn trong khay hệ thống — mở bất cứ lúc nào từ biểu tượng khay."
+  },
+  "modelPicker": {
+    "selectPlaceholder": "— chọn một mô hình —",
+    "savedGroup": "Đã lưu"
+  },
+  "about": {
+    "title": "Giới thiệu",
+    "subtitle": "Thông tin ứng dụng và cập nhật.",
+    "version": "Phiên bản",
+    "homepage": "Trang web",
+    "checkUpdates": "Kiểm tra cập nhật",
+    "updateNote": "Mở trình duyệt để kiểm tra phiên bản mới nhất.",
+    "description": "Manzil cho phép Claude Code sử dụng các mô hình NVIDIA NIM qua một proxy cục bộ — không có dữ liệu nào rời khỏi máy của bạn ngoài chính các lệnh gọi mô hình.",
+    "checking": "Đang kiểm tra…",
+    "upToDate": "Bạn đang dùng phiên bản mới nhất.",
+    "updateAvailable": "Đã có bản cập nhật {version}.",
+    "downloadInstall": "Tải xuống & Cài đặt",
+    "installing": "Đang tải xuống & cài đặt…",
+    "installed": "Đã cài đặt — khởi động lại để áp dụng.",
+    "restart": "Khởi động lại ngay"
+  },
+  "donate": {
+    "title": "Ủng hộ Manzil",
+    "subtitle": "Giúp giữ cho ứng dụng này miễn phí và được duy trì.",
+    "tabCrypto": "Tiền mã hóa",
+    "tabOther": "Khác",
+    "copyAddress": "Sao chép địa chỉ",
+    "copied": "Đã sao chép.",
+    "notConfigured": "Chưa thiết lập",
+    "openLink": "Mở",
+    "thankYou": "Cảm ơn bạn đã ủng hộ việc phát triển liên tục!"
+  },
+  "mode": {
+    "label": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Hệ thống"
+  },
+  "contextMenu": {
+    "copy": "Sao chép"
+  },
+  "themes": {
+    "green": "Xanh lá",
+    "blue": "Xanh dương",
+    "indigo": "Chàm",
+    "purple": "Tím",
+    "pink": "Hồng",
+    "red": "Đỏ",
+    "orange": "Cam",
+    "yellow": "Vàng",
+    "teal": "Xanh mòng két",
+    "cyan": "Xanh ngọc"
+  },
+  "sidebar": {
+    "collapse": "Thu gọn",
+    "expand": "Mở rộng"
+  },
+  "tray": {
+    "show": "Hiện Manzil",
+    "quit": "Thoát Manzil"
+  }
+}

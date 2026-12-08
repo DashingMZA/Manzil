@@ -61,7 +61,7 @@
     "loading": "لوڈ ہو رہا ہے…",
     "apiKeyCardTitle": "NVIDIA API key",
     "apiKeyLabel": "API key",
-    "apiKeyHint": "build.nvidia.com → Account → API Keys۔ ایک لوکل SQLite فائل میں محفوظ ہوتی ہے (ایپ کے ڈیٹا فولڈر میں)، encrypted نہیں۔",
+    "apiKeyHint": "build.nvidia.com → Account → API Keys۔ ایک لوکل SQLite فائل میں محفوظ ہوتی ہے (ایپ کے ڈیٹا فولڈر میں)، انکرپٹڈ نہیں۔",
     "show": "دکھائیں",
     "hide": "چھپائیں",
     "modelCardTitle": "ماڈل",

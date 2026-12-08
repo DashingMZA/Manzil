@@ -1,0 +1,155 @@
+{
+  "brand": {
+    "name": "Manzil",
+    "tagline": "NVIDIA → Claude Code"
+  },
+  "nav": {
+    "server": "سرور",
+    "settings": "سیٹنگز",
+    "about": "بارے",
+    "donate": "دان کرو"
+  },
+  "status": {
+    "running": "چل رہا ہے",
+    "stopped": "بند ہے"
+  },
+  "server": {
+    "title": "سرور",
+    "subtitle": "پراکسی چلاؤ اتے لائیو لاگ ویکھو۔",
+    "setupWarning": "شروع کرن توں پہلاں {settingsLink} وچ اپنی API key درج کرو اتے اک ماڈل چُنو۔",
+    "start": "پراکسی شروع کرو",
+    "starting": "شروع ہو رہا ہے…",
+    "stop": "روکو",
+    "configTitle": "کنفیگریشن",
+    "listeningOn": "ایتھے سُن رہا ہے",
+    "upstream": "اپ سٹریم",
+    "model": "ماڈل",
+    "smallModel": "چھوٹا ماڈل",
+    "apiKey": "API key",
+    "notSelected": "— چُنیا نہیں گیا —",
+    "notSet": "سیٹ نہیں",
+    "maxTokens": "ودھ توں ودھ آؤٹ پُٹ ٹوکن",
+    "reasoningEffort": "ریزننگ ایفرٹ",
+    "notSent": "(نہیں بھیجیا جاندا)",
+    "temperature": "ٹیمپریچر",
+    "clientDecides": "(کلائنٹ خود طے کردا ہے)",
+    "forceModel": "فورس ماڈل",
+    "debugLogs": "ڈی بگ لاگ",
+    "configNote": "صرف API key اتے ماڈل بدلے جا سکدے نیں۔ باقی سبھ بلڈ دے ویلے طے ہوندا ہے۔"
+  },
+  "envSnippet": {
+    "title": "Claude Code سیٹ اپ",
+    "intro": "پراکسی چلن توں بعد، اپنے ٹرمینل وچ:",
+    "copy": "کاپی کرو",
+    "copied": "کاپی ہو گیا۔",
+    "note": "`ANTHROPIC_API_KEY=\"\"` ضروری ہے — نہیں تاں Claude Code پراکسی نوں نظرانداز کر کے سدھا Anthropic نوں کال کرے گا۔"
+  },
+  "logs": {
+    "title": "لاگ",
+    "filterAll": "سبھ",
+    "filterInfo": "انفو+",
+    "filterWarn": "چیتاونیاں+",
+    "filterError": "صرف ایرر",
+    "autoScroll": "آٹو سکرول",
+    "clear": "صاف کرو",
+    "emptyStopped": "پراکسی اجے تک نہیں چلی۔",
+    "emptyFiltered": "اس پدھر تے کوئی لاگ نہیں۔"
+  },
+  "settings": {
+    "title": "سیٹنگز",
+    "subtitle": "صرف ایہ دو چیزاں کنفیگر ہو سکدیاں نیں — باقی سبھ بلڈ دے ویلے طے ہوندا ہے۔",
+    "loading": "لوڈ ہو رہا ہے…",
+    "apiKeyCardTitle": "NVIDIA API key",
+    "apiKeyLabel": "API key",
+    "apiKeyHint": "build.nvidia.com → Account → API Keys۔ اک لوکل SQLite فائل وچ سٹور ہوندی ہے (ایپ دے ڈیٹا فولڈر وچ)، انکرپٹڈ نہیں ہے۔",
+    "show": "دکھاؤ",
+    "hide": "لُکاؤ",
+    "modelCardTitle": "ماڈل",
+    "mainModelLabel": "مکھ ماڈل",
+    "smallModelLabel": "چھوٹا / بیک گراؤنڈ ماڈل",
+    "smallModelHint": "Claude Code چھوٹے کماں لئی اک \"haiku\" ماڈل منگدا ہے۔ مکھ ماڈل ورتن لئی خالی چھڈو۔",
+    "infoBox": "**Claude Code لئی ماڈل چُنن دا اصلی اصول:** ماڈل نوں **function / tool calling** سپورٹ کرنی چاہیدی ہے۔ Claude Code دا ہر کم — فائل پڑھنا، اوہنوں ایڈٹ کرنا، bash چلانا — اک tool call ہے۔ tool calling توں بغیر ماڈل صرف گل کر سکدا ہے، کجھ کر نہیں سکدا۔ ایسے لئی *Recommended for Claude Code* گروپ سبھ توں پہلاں دتا گیا ہے۔ Embedding, speech اتے image-generation ماڈل اس کم دے نہیں۔",
+    "nodeCardTitle": "Node رن ٹائم",
+    "nodeIntro": "ایپ دے نال اک بنڈلڈ Node وی آوندا ہے — اس صورت وچ ایہ فیلڈ **خالی ہی رہن دیو**، کجھ انسٹال کرن دی لوڑ نہیں۔ ایہ فیلڈ صرف تداں بھرو جدوں تہانوں کوئی خاص/وکھرا Node ورژن چاہیدا ہووے۔",
+    "nodePathLabel": "کسٹم Node پاتھ (اختیاری)",
+    "nodePathHint": "خالی چھڈو: بنڈلڈ Node (جے موجود ہے) یا PATH دا `node`۔ پراکسی نوں Node 26+ چاہیدا ہے۔",
+    "browse": "براؤز کرو",
+    "check": "چیک کرو",
+    "checking": "چیک ہو رہا ہے…",
+    "save": "سیو کرو",
+    "saved": "سیو ہو گیا۔",
+    "languageCardTitle": "بھاشا",
+    "languageLabel": "انٹرفیس دی بھاشا",
+    "portCardTitle": "پورٹ",
+    "portLabel": "لوکل پورٹ",
+    "portHint": "ڈیفالٹ {defaultPort} ہے۔ جے ایہ پورٹ تہاڈی مشین تے پہلاں ہی کسے ہور چیز ولّوں ورتی جا رہی ہے تاں بدل دیو۔",
+    "bundledFound": "✓ بنڈلڈ Node مل گیا ({filename}) — کجھ انسٹال کرن دی لوڑ نہیں۔",
+    "bundledMissing": "بنڈلڈ Node موجود نہیں ہے ({filename} دی امید سی)۔ بلڈ توں پہلاں `pnpm fetch:node` چلاؤ، یا تھلے کسٹم پاتھ دے کے سسٹم انسٹالڈ Node ورتو۔",
+    "modelHint": "**{count}** ویریفائیڈ ماڈل۔ ایتھے ہر ماڈل NVIDIA دی اپنی کم کرن والی مثال نال جانچیا گیا ہے — کوئی لائیو کیٹلاگ فیچ نہیں۔",
+    "themeCardTitle": "رنگ دی تھیم",
+    "themeHint": "ایپ بھر وچ ورتیا جان والا ایکسینٹ رنگ چُنو۔",
+    "autostartCardTitle": "سٹارٹ اپ",
+    "autostartLabel": "کمپیوٹر شروع ہون تے Manzil اپنے آپ چلاؤ",
+    "autostartHint": "سسٹم ٹرے وچ لُک کے شروع ہوندا ہے — ٹرے آئیکن توں کسے وی ویلے کھول سکدے ہو۔"
+  },
+  "modelPicker": {
+    "selectPlaceholder": "— اک ماڈل چُنو —",
+    "savedGroup": "سیو کیتا گیا"
+  },
+  "about": {
+    "title": "بارے",
+    "subtitle": "ایپ دی جانکاری اتے اپڈیٹس۔",
+    "version": "ورژن",
+    "homepage": "ویب سائٹ",
+    "checkUpdates": "اپڈیٹس چیک کرو",
+    "updateNote": "تازہ ورژن چیک کرن لئی تہاڈا براؤزر کھولدا ہے۔",
+    "description": "Manzil تہانوں Claude Code راہیں NVIDIA NIM ماڈل اک لوکل پراکسی راہیں ورتن دیندا ہے — ماڈل کالاں توں علاوہ کوئی ڈیٹا تہاڈی مشین توں باہر نہیں جاندا۔",
+    "checking": "چیک ہو رہا ہے…",
+    "upToDate": "تُسیں تازہ ورژن تے ہو۔",
+    "updateAvailable": "اپڈیٹ {version} دستیاب ہے۔",
+    "downloadInstall": "ڈاؤن لوڈ اتے انسٹال کرو",
+    "installing": "ڈاؤن لوڈ اتے انسٹال ہو رہا ہے…",
+    "installed": "انسٹال ہو گیا — لاگو کرن لئی ری سٹارٹ کرو۔",
+    "restart": "ہُن ری سٹارٹ کرو"
+  },
+  "donate": {
+    "title": "Manzil نوں سپورٹ کرو",
+    "subtitle": "ایہنوں مفت اتے اپڈیٹڈ رکھن وچ مدد کرو۔",
+    "tabCrypto": "کرپٹو",
+    "tabOther": "ہور",
+    "copyAddress": "ایڈریس کاپی کرو",
+    "copied": "کاپی ہو گیا۔",
+    "notConfigured": "اجے سیٹ اپ نہیں ہویا",
+    "openLink": "کھولو",
+    "thankYou": "لگاتار ڈیویلپمنٹ نوں سپورٹ کرن لئی دھنواد!"
+  },
+  "mode": {
+    "label": "دکھ",
+    "light": "لائٹ",
+    "dark": "ڈارک",
+    "system": "سسٹم"
+  },
+  "contextMenu": {
+    "copy": "کاپی کرو"
+  },
+  "themes": {
+    "green": "ہرا",
+    "blue": "نیلا",
+    "indigo": "انڈیگو",
+    "purple": "جامنی",
+    "pink": "گلابی",
+    "red": "لال",
+    "orange": "سنتری",
+    "yellow": "پیلا",
+    "teal": "ٹیل",
+    "cyan": "آسمانی"
+  },
+  "sidebar": {
+    "collapse": "سمیٹو",
+    "expand": "پھیلاؤ"
+  },
+  "tray": {
+    "show": "Manzil دکھاؤ",
+    "quit": "Manzil بند کرو"
+  }
+}

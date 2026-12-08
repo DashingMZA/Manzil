@@ -1,0 +1,155 @@
+{
+  "brand": {
+    "name": "Manzil",
+    "tagline": "NVIDIA → Claude Code"
+  },
+  "nav": {
+    "server": "服务器",
+    "settings": "设置",
+    "about": "关于",
+    "donate": "捐赠"
+  },
+  "status": {
+    "running": "运行中",
+    "stopped": "已停止"
+  },
+  "server": {
+    "title": "服务器",
+    "subtitle": "运行代理并查看实时日志。",
+    "setupWarning": "请先在 {settingsLink} 中设置 API 密钥并选择模型，然后再启动。",
+    "start": "启动代理",
+    "starting": "正在启动…",
+    "stop": "停止",
+    "configTitle": "配置",
+    "listeningOn": "正在监听",
+    "upstream": "上游",
+    "model": "模型",
+    "smallModel": "小模型",
+    "apiKey": "API 密钥",
+    "notSelected": "— 未选择 —",
+    "notSet": "未设置",
+    "maxTokens": "最大输出 Token 数",
+    "reasoningEffort": "推理强度",
+    "notSent": "（不发送）",
+    "temperature": "温度",
+    "clientDecides": "（由客户端决定）",
+    "forceModel": "强制使用模型",
+    "debugLogs": "调试日志",
+    "configNote": "只有 API 密钥和模型可以更改。其他所有内容均在构建时固定。"
+  },
+  "envSnippet": {
+    "title": "Claude Code 设置",
+    "intro": "代理运行后，在终端中执行：",
+    "copy": "复制",
+    "copied": "已复制。",
+    "note": "`ANTHROPIC_API_KEY=\"\"` 是必需的 — 否则 Claude Code 会忽略代理，直接调用 Anthropic。"
+  },
+  "logs": {
+    "title": "日志",
+    "filterAll": "全部",
+    "filterInfo": "信息及以上",
+    "filterWarn": "警告及以上",
+    "filterError": "仅错误",
+    "autoScroll": "自动滚动",
+    "clear": "清空",
+    "emptyStopped": "代理尚未运行。",
+    "emptyFiltered": "此级别没有日志。"
+  },
+  "settings": {
+    "title": "设置",
+    "subtitle": "只有这两项可以配置 — 其他所有内容均在构建时固定。",
+    "loading": "正在加载…",
+    "apiKeyCardTitle": "NVIDIA API 密钥",
+    "apiKeyLabel": "API 密钥",
+    "apiKeyHint": "build.nvidia.com → Account → API Keys。存储在本地 SQLite 文件中（位于应用数据文件夹内），未加密。",
+    "show": "显示",
+    "hide": "隐藏",
+    "modelCardTitle": "模型",
+    "mainModelLabel": "主模型",
+    "smallModelLabel": "小型／后台模型",
+    "smallModelHint": "Claude Code 会为小型任务请求一个“haiku”模型。留空则使用主模型。",
+    "infoBox": "**为 Claude Code 选择模型的真正规则：** 模型必须支持**函数／工具调用**。Claude Code 的每个操作 — 读取文件、编辑文件、运行 bash — 都是一次工具调用。没有工具调用，模型只能说话，不能行动。这就是为什么 *推荐用于 Claude Code* 分组排在最前面。嵌入、语音和图像生成模型不符合条件。",
+    "nodeCardTitle": "Node 运行时",
+    "nodeIntro": "应用自带内置 Node — 这种情况下请将此字段留**空**，无需安装。只有在需要特定／不同版本的 Node 时才填写。",
+    "nodePathLabel": "自定义 node 路径（可选）",
+    "nodePathHint": "留空：使用内置 Node（如已提供）或 PATH 中的 `node`。代理需要 Node 26+。",
+    "browse": "浏览",
+    "check": "检查",
+    "checking": "检查中…",
+    "save": "保存",
+    "saved": "已保存。",
+    "languageCardTitle": "语言",
+    "languageLabel": "界面语言",
+    "portCardTitle": "端口",
+    "portLabel": "本地端口",
+    "portHint": "默认为 {defaultPort}。如果该端口已被您电脑上的其他程序占用，请更改。",
+    "bundledFound": "✓ 已找到内置 Node（{filename}）— 无需安装。",
+    "bundledMissing": "未找到内置 Node（应为 {filename}）。请在构建前运行 `pnpm fetch:node`，或在下方填写自定义路径以使用系统已安装的 Node。",
+    "modelHint": "**{count}** 个已验证模型。此处的每个模型都已对照 NVIDIA 官方的可用示例进行核查 — 不会实时获取目录。",
+    "themeCardTitle": "颜色主题",
+    "themeHint": "选择在整个应用中使用的强调色。",
+    "autostartCardTitle": "启动",
+    "autostartLabel": "开机时启动 Manzil",
+    "autostartHint": "以隐藏方式在系统托盘中启动 — 随时可以从托盘图标打开。"
+  },
+  "modelPicker": {
+    "selectPlaceholder": "— 选择模型 —",
+    "savedGroup": "已保存"
+  },
+  "about": {
+    "title": "关于",
+    "subtitle": "应用信息与更新。",
+    "version": "版本",
+    "homepage": "网站",
+    "checkUpdates": "检查更新",
+    "updateNote": "将打开浏览器以检查最新版本。",
+    "description": "Manzil 让 Claude Code 可以通过本地代理使用 NVIDIA NIM 模型 — 除了模型调用本身之外，没有任何数据会离开您的电脑。",
+    "checking": "检查中…",
+    "upToDate": "您使用的是最新版本。",
+    "updateAvailable": "更新 {version} 可用。",
+    "downloadInstall": "下载并安装",
+    "installing": "正在下载并安装…",
+    "installed": "已安装 — 重启后生效。",
+    "restart": "立即重启"
+  },
+  "donate": {
+    "title": "支持 Manzil",
+    "subtitle": "帮助保持免费并持续维护。",
+    "tabCrypto": "加密货币",
+    "tabOther": "其他",
+    "copyAddress": "复制地址",
+    "copied": "已复制。",
+    "notConfigured": "尚未设置",
+    "openLink": "打开",
+    "thankYou": "感谢您支持持续开发！"
+  },
+  "mode": {
+    "label": "外观",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统"
+  },
+  "contextMenu": {
+    "copy": "复制"
+  },
+  "themes": {
+    "green": "绿色",
+    "blue": "蓝色",
+    "indigo": "靛蓝",
+    "purple": "紫色",
+    "pink": "粉色",
+    "red": "红色",
+    "orange": "橙色",
+    "yellow": "黄色",
+    "teal": "蓝绿色",
+    "cyan": "青色"
+  },
+  "sidebar": {
+    "collapse": "收起",
+    "expand": "展开"
+  },
+  "tray": {
+    "show": "显示 Manzil",
+    "quit": "退出 Manzil"
+  }
+}

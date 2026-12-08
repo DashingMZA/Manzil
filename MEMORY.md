@@ -23,6 +23,17 @@ short bullets. No full paragraphs.
   added to `RTL_LOCALES`; native-script `LOCALE_NAMES`. Settings dropdown
   reads `LOCALE_CODES`/`LOCALE_NAMES`, so no other code change was needed.
 
+## 2026-12-08 — Punjabi locales added: Gurmukhi (pa) and Shahmukhi (pnb)
+
+- **Two new locale files:** `pa.json` (Punjabi in Gurmukhi, LTR) and
+  `pnb.json` (Punjabi in Shahmukhi, RTL) — same Punjabi translation in
+  two scripts, 123/123 keys each, placeholders and markdown preserved.
+- **Wiring:** `src/locales/index.ts` imports both, `LOCALE_NAMES`
+  pa "ਪੰਜਾਬੀ" / pnb "پنجابی", `pnb` added to `RTL_LOCALES`.
+  `src-tauri/src/tray.rs` also embeds both JSONs (`include_str!` +
+  match arms) so the tray menu translates too — otherwise it would
+  silently fall back to English. Total locales now 14.
+
 ## 2026-12-08 — RELEASES.md corrected: releases v1.0.6–v1.0.8 do exist
 
 - **Correction:** RELEASES.md claimed "No release has been published

@@ -1,0 +1,155 @@
+{
+  "brand": {
+    "name": "Manzil",
+    "tagline": "NVIDIA → Claude Code"
+  },
+  "nav": {
+    "server": "ਸਰਵਰ",
+    "settings": "ਸੈਟਿੰਗਜ਼",
+    "about": "ਬਾਰੇ",
+    "donate": "ਦਾਨ ਕਰੋ"
+  },
+  "status": {
+    "running": "ਚੱਲ ਰਿਹਾ ਹੈ",
+    "stopped": "ਬੰਦ ਹੈ"
+  },
+  "server": {
+    "title": "ਸਰਵਰ",
+    "subtitle": "ਪ੍ਰਾਕਸੀ ਚਲਾਓ ਅਤੇ ਲਾਈਵ ਲਾਗ ਵੇਖੋ।",
+    "setupWarning": "ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ {settingsLink} ਵਿੱਚ ਆਪਣੀ API key ਦਰਜ ਕਰੋ ਅਤੇ ਇੱਕ ਮਾਡਲ ਚੁਣੋ।",
+    "start": "ਪ੍ਰਾਕਸੀ ਸ਼ੁਰੂ ਕਰੋ",
+    "starting": "ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ…",
+    "stop": "ਰੋਕੋ",
+    "configTitle": "ਕਨਫ਼ਿਗਰੇਸ਼ਨ",
+    "listeningOn": "ਇੱਥੇ ਸੁਣ ਰਿਹਾ ਹੈ",
+    "upstream": "ਅਪਸਟਰੀਮ",
+    "model": "ਮਾਡਲ",
+    "smallModel": "ਛੋਟਾ ਮਾਡਲ",
+    "apiKey": "API key",
+    "notSelected": "— ਚੁਣਿਆ ਨਹੀਂ ਗਿਆ —",
+    "notSet": "ਸੈੱਟ ਨਹੀਂ",
+    "maxTokens": "ਵੱਧ ਤੋਂ ਵੱਧ ਆਉਟਪੁੱਟ ਟੋਕਨ",
+    "reasoningEffort": "ਰੀਜ਼ਨਿੰਗ ਐਫ਼ਰਟ",
+    "notSent": "(ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ)",
+    "temperature": "ਟੈਂਪਰੇਚਰ",
+    "clientDecides": "(ਕਲਾਇੰਟ ਖੁਦ ਤੈਅ ਕਰਦਾ ਹੈ)",
+    "forceModel": "ਫ਼ੋਰਸ ਮਾਡਲ",
+    "debugLogs": "ਡੀਬੱਗ ਲਾਗ",
+    "configNote": "ਸਿਰਫ਼ API key ਅਤੇ ਮਾਡਲ ਬਦਲੇ ਜਾ ਸਕਦੇ ਹਨ। ਬਾਕੀ ਸਭ ਬਿਲਡ ਦੇ ਸਮੇਂ ਤੈਅ ਹੁੰਦਾ ਹੈ।"
+  },
+  "envSnippet": {
+    "title": "Claude Code ਸੈੱਟਅੱਪ",
+    "intro": "ਪ੍ਰਾਕਸੀ ਚੱਲਣ ਤੋਂ ਬਾਅਦ, ਆਪਣੇ ਟਰਮੀਨਲ ਵਿੱਚ:",
+    "copy": "ਕਾਪੀ ਕਰੋ",
+    "copied": "ਕਾਪੀ ਹੋ ਗਿਆ।",
+    "note": "`ANTHROPIC_API_KEY=\"\"` ਜ਼ਰੂਰੀ ਹੈ — ਨਹੀਂ ਤਾਂ Claude Code ਪ੍ਰਾਕਸੀ ਨੂੰ ਨਜ਼ਰਅੰਦਾਜ਼ ਕਰ ਕੇ ਸਿੱਧਾ Anthropic ਨੂੰ ਕਾਲ ਕਰੇਗਾ।"
+  },
+  "logs": {
+    "title": "ਲਾਗ",
+    "filterAll": "ਸਭ",
+    "filterInfo": "ਇਨਫ਼ੋ+",
+    "filterWarn": "ਚੇਤਾਵਨੀਆਂ+",
+    "filterError": "ਸਿਰਫ਼ ਐਰਰ",
+    "autoScroll": "ਆਟੋ-ਸਕਰੌਲ",
+    "clear": "ਸਾਫ਼ ਕਰੋ",
+    "emptyStopped": "ਪ੍ਰਾਕਸੀ ਅਜੇ ਤੱਕ ਨਹੀਂ ਚੱਲੀ।",
+    "emptyFiltered": "ਇਸ ਪੱਧਰ 'ਤੇ ਕੋਈ ਲਾਗ ਨਹੀਂ।"
+  },
+  "settings": {
+    "title": "ਸੈਟਿੰਗਜ਼",
+    "subtitle": "ਸਿਰਫ਼ ਇਹ ਦੋ ਚੀਜ਼ਾਂ ਕਨਫ਼ਿਗਰ ਹੋ ਸਕਦੀਆਂ ਹਨ — ਬਾਕੀ ਸਭ ਬਿਲਡ ਦੇ ਸਮੇਂ ਤੈਅ ਹੁੰਦਾ ਹੈ।",
+    "loading": "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…",
+    "apiKeyCardTitle": "NVIDIA API key",
+    "apiKeyLabel": "API key",
+    "apiKeyHint": "build.nvidia.com → Account → API Keys। ਇੱਕ ਲੋਕਲ SQLite ਫ਼ਾਈਲ ਵਿੱਚ ਸਟੋਰ ਹੁੰਦੀ ਹੈ (ਐਪ ਦੇ ਡਾਟਾ ਫ਼ੋਲਡਰ ਵਿੱਚ), ਇਨਕ੍ਰਿਪਟਡ ਨਹੀਂ ਹੈ।",
+    "show": "ਦਿਖਾਓ",
+    "hide": "ਲੁਕਾਓ",
+    "modelCardTitle": "ਮਾਡਲ",
+    "mainModelLabel": "ਮੁੱਖ ਮਾਡਲ",
+    "smallModelLabel": "ਛੋਟਾ / ਬੈਕਗਰਾਊਂਡ ਮਾਡਲ",
+    "smallModelHint": "Claude Code ਛੋਟੇ ਕੰਮਾਂ ਲਈ ਇੱਕ \"haiku\" ਮਾਡਲ ਮੰਗਦਾ ਹੈ। ਮੁੱਖ ਮਾਡਲ ਵਰਤਣ ਲਈ ਖਾਲੀ ਛੱਡੋ।",
+    "infoBox": "**Claude Code ਲਈ ਮਾਡਲ ਚੁਣਨ ਦਾ ਅਸਲੀ ਨਿਯਮ:** ਮਾਡਲ ਨੂੰ **function / tool calling** ਸਪੋਰਟ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ। Claude Code ਦਾ ਹਰ ਕੰਮ — ਫ਼ਾਈਲ ਪੜ੍ਹਨਾ, ਉਸਨੂੰ ਐਡਿਟ ਕਰਨਾ, bash ਚਲਾਉਣਾ — ਇੱਕ tool call ਹੈ। tool calling ਤੋਂ ਬਿਨਾਂ ਮਾਡਲ ਸਿਰਫ਼ ਗੱਲ ਕਰ ਸਕਦਾ ਹੈ, ਕੁਝ ਕਰ ਨਹੀਂ ਸਕਦਾ। ਇਸੇ ਲਈ *Recommended for Claude Code* ਗਰੁੱਪ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਦਿੱਤਾ ਗਿਆ ਹੈ। Embedding, speech ਅਤੇ image-generation ਮਾਡਲ ਇਸ ਕੰਮ ਦੇ ਨਹੀਂ।",
+    "nodeCardTitle": "Node ਰਨਟਾਈਮ",
+    "nodeIntro": "ਐਪ ਦੇ ਨਾਲ ਇੱਕ ਬੰਡਲਡ Node ਵੀ ਆਉਂਦਾ ਹੈ — ਉਸ ਸੂਰਤ ਵਿੱਚ ਇਹ ਫ਼ੀਲਡ **ਖਾਲੀ ਹੀ ਰਹਿਣ ਦਿਓ**, ਕੁਝ ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ। ਇਹ ਫ਼ੀਲਡ ਸਿਰਫ਼ ਤਦ ਭਰੋ ਜਦੋਂ ਤੁਹਾਨੂੰ ਕੋਈ ਖ਼ਾਸ/ਵੱਖਰਾ Node ਵਰਜ਼ਨ ਚਾਹੀਦਾ ਹੋਵੇ।",
+    "nodePathLabel": "ਕਸਟਮ Node ਪਾਥ (ਵਿਕਲਪਿਕ)",
+    "nodePathHint": "ਖਾਲੀ ਛੱਡੋ: ਬੰਡਲਡ Node (ਜੇ ਮੌਜੂਦ ਹੈ) ਜਾਂ PATH ਦਾ `node`। ਪ੍ਰਾਕਸੀ ਨੂੰ Node 26+ ਚਾਹੀਦਾ ਹੈ।",
+    "browse": "ਬ੍ਰਾਊਜ਼ ਕਰੋ",
+    "check": "ਚੈੱਕ ਕਰੋ",
+    "checking": "ਚੈੱਕ ਹੋ ਰਿਹਾ ਹੈ…",
+    "save": "ਸੇਵ ਕਰੋ",
+    "saved": "ਸੇਵ ਹੋ ਗਿਆ।",
+    "languageCardTitle": "ਭਾਸ਼ਾ",
+    "languageLabel": "ਇੰਟਰਫ਼ੇਸ ਦੀ ਭਾਸ਼ਾ",
+    "portCardTitle": "ਪੋਰਟ",
+    "portLabel": "ਲੋਕਲ ਪੋਰਟ",
+    "portHint": "ਡਿਫ਼ਾਲਟ {defaultPort} ਹੈ। ਜੇ ਇਹ ਪੋਰਟ ਤੁਹਾਡੀ ਮਸ਼ੀਨ 'ਤੇ ਪਹਿਲਾਂ ਹੀ ਕਿਸੇ ਹੋਰ ਚੀਜ਼ ਵੱਲੋਂ ਵਰਤੀ ਜਾ ਰਹੀ ਹੈ ਤਾਂ ਬਦਲ ਦਿਓ।",
+    "bundledFound": "✓ ਬੰਡਲਡ Node ਮਿਲ ਗਿਆ ({filename}) — ਕੁਝ ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ।",
+    "bundledMissing": "ਬੰਡਲਡ Node ਮੌਜੂਦ ਨਹੀਂ ਹੈ ({filename} ਦੀ ਉਮੀਦ ਸੀ)। ਬਿਲਡ ਤੋਂ ਪਹਿਲਾਂ `pnpm fetch:node` ਚਲਾਓ, ਜਾਂ ਹੇਠਾਂ ਕਸਟਮ ਪਾਥ ਦੇ ਕੇ ਸਿਸਟਮ-ਇੰਸਟਾਲਡ Node ਵਰਤੋ।",
+    "modelHint": "**{count}** ਵੈਰੀਫ਼ਾਈਡ ਮਾਡਲ। ਇੱਥੇ ਹਰ ਮਾਡਲ NVIDIA ਦੀ ਆਪਣੀ ਕੰਮ ਕਰਨ ਵਾਲੀ ਉਦਾਹਰਨ ਨਾਲ ਜਾਂਚਿਆ ਗਿਆ ਹੈ — ਕੋਈ ਲਾਈਵ ਕੈਟਾਲਾਗ ਫ਼ੈਚ ਨਹੀਂ।",
+    "themeCardTitle": "ਰੰਗ ਦੀ ਥੀਮ",
+    "themeHint": "ਐਪ ਭਰ ਵਿੱਚ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ ਐਕਸੈਂਟ ਰੰਗ ਚੁਣੋ।",
+    "autostartCardTitle": "ਸਟਾਰਟਅੱਪ",
+    "autostartLabel": "ਕੰਪਿਊਟਰ ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ Manzil ਆਪਣੇ ਆਪ ਚਲਾਓ",
+    "autostartHint": "ਸਿਸਟਮ ਟ੍ਰੇ ਵਿੱਚ ਲੁਕ ਕੇ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ — ਟ੍ਰੇ ਆਈਕਨ ਤੋਂ ਕਿਸੇ ਵੀ ਸਮੇਂ ਖੋਲ੍ਹ ਸਕਦੇ ਹੋ।"
+  },
+  "modelPicker": {
+    "selectPlaceholder": "— ਇੱਕ ਮਾਡਲ ਚੁਣੋ —",
+    "savedGroup": "ਸੇਵ ਕੀਤਾ ਗਿਆ"
+  },
+  "about": {
+    "title": "ਬਾਰੇ",
+    "subtitle": "ਐਪ ਦੀ ਜਾਣਕਾਰੀ ਅਤੇ ਅਪਡੇਟਸ।",
+    "version": "ਵਰਜ਼ਨ",
+    "homepage": "ਵੈੱਬਸਾਈਟ",
+    "checkUpdates": "ਅਪਡੇਟਸ ਚੈੱਕ ਕਰੋ",
+    "updateNote": "ਤਾਜ਼ਾ ਵਰਜ਼ਨ ਚੈੱਕ ਕਰਨ ਲਈ ਤੁਹਾਡਾ ਬ੍ਰਾਊਜ਼ਰ ਖੋਲ੍ਹਦਾ ਹੈ।",
+    "description": "Manzil ਤੁਹਾਨੂੰ Claude Code ਰਾਹੀਂ NVIDIA NIM ਮਾਡਲ ਇੱਕ ਲੋਕਲ ਪ੍ਰਾਕਸੀ ਰਾਹੀਂ ਵਰਤਣ ਦਿੰਦਾ ਹੈ — ਮਾਡਲ ਕਾਲਾਂ ਤੋਂ ਇਲਾਵਾ ਕੋਈ ਡਾਟਾ ਤੁਹਾਡੀ ਮਸ਼ੀਨ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦਾ।",
+    "checking": "ਚੈੱਕ ਹੋ ਰਿਹਾ ਹੈ…",
+    "upToDate": "ਤੁਸੀਂ ਤਾਜ਼ਾ ਵਰਜ਼ਨ 'ਤੇ ਹੋ।",
+    "updateAvailable": "ਅਪਡੇਟ {version} ਉਪਲਬਧ ਹੈ।",
+    "downloadInstall": "ਡਾਊਨਲੋਡ ਅਤੇ ਇੰਸਟਾਲ ਕਰੋ",
+    "installing": "ਡਾਊਨਲੋਡ ਅਤੇ ਇੰਸਟਾਲ ਹੋ ਰਿਹਾ ਹੈ…",
+    "installed": "ਇੰਸਟਾਲ ਹੋ ਗਿਆ — ਲਾਗੂ ਕਰਨ ਲਈ ਰੀਸਟਾਰਟ ਕਰੋ।",
+    "restart": "ਹੁਣ ਰੀਸਟਾਰਟ ਕਰੋ"
+  },
+  "donate": {
+    "title": "Manzil ਨੂੰ ਸਪੋਰਟ ਕਰੋ",
+    "subtitle": "ਇਸਨੂੰ ਮੁਫ਼ਤ ਅਤੇ ਅਪਡੇਟਿਡ ਰੱਖਣ ਵਿੱਚ ਮਦਦ ਕਰੋ।",
+    "tabCrypto": "ਕ੍ਰਿਪਟੋ",
+    "tabOther": "ਹੋਰ",
+    "copyAddress": "ਐਡਰੈੱਸ ਕਾਪੀ ਕਰੋ",
+    "copied": "ਕਾਪੀ ਹੋ ਗਿਆ।",
+    "notConfigured": "ਅਜੇ ਸੈੱਟਅੱਪ ਨਹੀਂ ਹੋਇਆ",
+    "openLink": "ਖੋਲ੍ਹੋ",
+    "thankYou": "ਲਗਾਤਾਰ ਡਿਵੈਲਪਮੈਂਟ ਨੂੰ ਸਪੋਰਟ ਕਰਨ ਲਈ ਧੰਨਵਾਦ!"
+  },
+  "mode": {
+    "label": "ਦਿੱਖ",
+    "light": "ਲਾਈਟ",
+    "dark": "ਡਾਰਕ",
+    "system": "ਸਿਸਟਮ"
+  },
+  "contextMenu": {
+    "copy": "ਕਾਪੀ ਕਰੋ"
+  },
+  "themes": {
+    "green": "ਹਰਾ",
+    "blue": "ਨੀਲਾ",
+    "indigo": "ਇੰਡੀਗੋ",
+    "purple": "ਜਾਮਨੀ",
+    "pink": "ਗੁਲਾਬੀ",
+    "red": "ਲਾਲ",
+    "orange": "ਸੰਤਰੀ",
+    "yellow": "ਪੀਲਾ",
+    "teal": "ਟੀਲ",
+    "cyan": "ਆਸਮਾਨੀ"
+  },
+  "sidebar": {
+    "collapse": "ਸਮੇਟੋ",
+    "expand": "ਫੈਲਾਓ"
+  },
+  "tray": {
+    "show": "Manzil ਦਿਖਾਓ",
+    "quit": "Manzil ਬੰਦ ਕਰੋ"
+  }
+}

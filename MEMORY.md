@@ -10,6 +10,19 @@ short bullets. No full paragraphs.
 
 ---
 
+## 2026-12-08 — 7 new locales added; ar/de/ur/hi reviewed (12 languages total)
+
+- **New locales (full 123-key translations from en.json):** Bengali (bn),
+  Farsi (fa), French (fr), Italian (it), Japanese (ja), Chinese (zh),
+  Vietnamese (vi). All verified: 123/123 keys, placeholders intact.
+- **Existing locales reviewed:** ar (5 fixes — dropped redundant English
+  glosses, tray = "شريط النظام"), ur (1 fix — "encrypted" → "انکرپٹڈ"),
+  hi (2 fixes — "working example" mistranslation, gender agreement);
+  de needed no changes.
+- **Wiring (`src/locales/index.ts`):** all 12 locales imported; `fa`
+  added to `RTL_LOCALES`; native-script `LOCALE_NAMES`. Settings dropdown
+  reads `LOCALE_CODES`/`LOCALE_NAMES`, so no other code change was needed.
+
 ## 2026-12-08 — RELEASES.md corrected: releases v1.0.6–v1.0.8 do exist
 
 - **Correction:** RELEASES.md claimed "No release has been published

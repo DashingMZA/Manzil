@@ -1,0 +1,155 @@
+{
+  "brand": {
+    "name": "Manzil",
+    "tagline": "NVIDIA → Claude Code"
+  },
+  "nav": {
+    "server": "サーバー",
+    "settings": "設定",
+    "about": "Manzilについて",
+    "donate": "寄付"
+  },
+  "status": {
+    "running": "実行中",
+    "stopped": "停止中"
+  },
+  "server": {
+    "title": "サーバー",
+    "subtitle": "プロキシを実行し、ライブログを確認します。",
+    "setupWarning": "開始する前に {settingsLink} でAPIキーとモデルを設定してください。",
+    "start": "プロキシを開始",
+    "starting": "起動中…",
+    "stop": "停止",
+    "configTitle": "設定",
+    "listeningOn": "リッスン中：",
+    "upstream": "アップストリーム",
+    "model": "モデル",
+    "smallModel": "小型モデル",
+    "apiKey": "APIキー",
+    "notSelected": "— 未選択 —",
+    "notSet": "未設定",
+    "maxTokens": "最大出力トークン数",
+    "reasoningEffort": "推論の労力",
+    "notSent": "（送信されません）",
+    "temperature": "温度",
+    "clientDecides": "（クライアントが決定）",
+    "forceModel": "モデルを強制",
+    "debugLogs": "デバッグログ",
+    "configNote": "変更できるのはAPIキーとモデルのみです。それ以外はすべてビルド時に固定されています。"
+  },
+  "envSnippet": {
+    "title": "Claude Codeのセットアップ",
+    "intro": "プロキシが起動したら、ターミナルで次のようにします：",
+    "copy": "コピー",
+    "copied": "コピーしました。",
+    "note": "`ANTHROPIC_API_KEY=\"\"` は必須です — ない場合、Claude Codeはプロキシを無視してAnthropicに直接接続します。"
+  },
+  "logs": {
+    "title": "ログ",
+    "filterAll": "すべて",
+    "filterInfo": "情報以上",
+    "filterWarn": "警告以上",
+    "filterError": "エラーのみ",
+    "autoScroll": "自動スクロール",
+    "clear": "クリア",
+    "emptyStopped": "プロキシはまだ実行されていません。",
+    "emptyFiltered": "このレベルのログはありません。"
+  },
+  "settings": {
+    "title": "設定",
+    "subtitle": "設定できるのはこの2つだけです — それ以外はすべてビルド時に固定されています。",
+    "loading": "読み込み中…",
+    "apiKeyCardTitle": "NVIDIA APIキー",
+    "apiKeyLabel": "APIキー",
+    "apiKeyHint": "build.nvidia.com → Account → API Keys。ローカルのSQLiteファイル（アプリのデータフォルダ内）に暗号化されずに保存されます。",
+    "show": "表示",
+    "hide": "非表示",
+    "modelCardTitle": "モデル",
+    "mainModelLabel": "メインモデル",
+    "smallModelLabel": "小型／バックグラウンドモデル",
+    "smallModelHint": "Claude Codeは小さなタスク用に「haiku」モデルを求めます。空欄のままにするとメインモデルが使われます。",
+    "infoBox": "**Claude Code用のモデルを選ぶ本当のルール：** モデルは**関数／ツール呼び出し**に対応している必要があります。Claude Codeのすべてのアクション — ファイルの読み取り、編集、bashの実行 — はツール呼び出しです。ツール呼び出しがなければ、モデルは話すだけで行動できません。だからこそ、*Claude Codeにおすすめ* のグループが最初に表示されます。埋め込み、音声、画像生成モデルは対象外です。",
+    "nodeCardTitle": "Nodeランタイム",
+    "nodeIntro": "アプリにはNodeが同梱されています — その場合はこのフィールドを**空欄**のままにしてください。インストールは不要です。特定の／異なるNodeバージョンが必要な場合にのみ入力してください。",
+    "nodePathLabel": "カスタムnodeパス（任意）",
+    "nodePathHint": "空欄のまま：同梱のNode（配置済みの場合）またはPATHの `node`。プロキシにはNode 26以上が必要です。",
+    "browse": "参照",
+    "check": "確認",
+    "checking": "確認中…",
+    "save": "保存",
+    "saved": "保存しました。",
+    "languageCardTitle": "言語",
+    "languageLabel": "インターフェースの言語",
+    "portCardTitle": "ポート",
+    "portLabel": "ローカルポート",
+    "portHint": "既定は {defaultPort} です。そのポートがお使いのコンピューターで他のものに使われている場合は変更してください。",
+    "bundledFound": "✓ 同梱のNodeが見つかりました（{filename}） — インストールは不要です。",
+    "bundledMissing": "同梱のNodeが配置されていません（{filename} が必要です）。ビルド前に `pnpm fetch:node` を実行するか、システムにインストールされたNodeを使う場合は下にカスタムパスを入力してください。",
+    "modelHint": "**{count}** 件の検証済みモデル。ここにあるすべてのモデルはNVIDIA公式の動作例と照合して確認済みです — カタログのライブ取得は行いません。",
+    "themeCardTitle": "カラーテーマ",
+    "themeHint": "アプリ全体で使うアクセントカラーを選択します。",
+    "autostartCardTitle": "起動",
+    "autostartLabel": "コンピューターの起動時にManzilを起動する",
+    "autostartHint": "システムトレイに隠れて起動します — トレイアイコンからいつでも開けます。"
+  },
+  "modelPicker": {
+    "selectPlaceholder": "— モデルを選択 —",
+    "savedGroup": "保存済み"
+  },
+  "about": {
+    "title": "Manzilについて",
+    "subtitle": "アプリ情報とアップデート。",
+    "version": "バージョン",
+    "homepage": "Webサイト",
+    "checkUpdates": "アップデートを確認",
+    "updateNote": "ブラウザを開いて最新バージョンを確認します。",
+    "description": "Manzilは、ローカルプロキシを介してClaude CodeでNVIDIA NIMモデルを使えるようにします — モデルへの呼び出し自体を除き、データがお使いのコンピューターから出ることはありません。",
+    "checking": "確認中…",
+    "upToDate": "最新バージョンをお使いです。",
+    "updateAvailable": "アップデート {version} が利用可能です。",
+    "downloadInstall": "ダウンロードとインストール",
+    "installing": "ダウンロードとインストール中…",
+    "installed": "インストール済み — 適用するには再起動してください。",
+    "restart": "今すぐ再起動"
+  },
+  "donate": {
+    "title": "Manzilを支援する",
+    "subtitle": "無料で維持・開発を続けるためにご支援ください。",
+    "tabCrypto": "暗号通貨",
+    "tabOther": "その他",
+    "copyAddress": "アドレスをコピー",
+    "copied": "コピーしました。",
+    "notConfigured": "まだ設定されていません",
+    "openLink": "開く",
+    "thankYou": "継続的な開発へのご支援ありがとうございます！"
+  },
+  "mode": {
+    "label": "外観",
+    "light": "ライト",
+    "dark": "ダーク",
+    "system": "システム"
+  },
+  "contextMenu": {
+    "copy": "コピー"
+  },
+  "themes": {
+    "green": "グリーン",
+    "blue": "ブルー",
+    "indigo": "インディゴ",
+    "purple": "パープル",
+    "pink": "ピンク",
+    "red": "レッド",
+    "orange": "オレンジ",
+    "yellow": "イエロー",
+    "teal": "ティール",
+    "cyan": "シアン"
+  },
+  "sidebar": {
+    "collapse": "折りたたむ",
+    "expand": "展開する"
+  },
+  "tray": {
+    "show": "Manzilを表示",
+    "quit": "Manzilを終了"
+  }
+}

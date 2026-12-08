@@ -1,0 +1,155 @@
+{
+  "brand": {
+    "name": "Manzil",
+    "tagline": "NVIDIA → Claude Code"
+  },
+  "nav": {
+    "server": "Serveur",
+    "settings": "Paramètres",
+    "about": "À propos",
+    "donate": "Faire un don"
+  },
+  "status": {
+    "running": "En cours d'exécution",
+    "stopped": "Arrêté"
+  },
+  "server": {
+    "title": "Serveur",
+    "subtitle": "Lancez le proxy et suivez les journaux en direct.",
+    "setupWarning": "Définissez votre clé API et choisissez un modèle dans {settingsLink} avant de démarrer.",
+    "start": "Démarrer le proxy",
+    "starting": "Démarrage…",
+    "stop": "Arrêter",
+    "configTitle": "Configuration",
+    "listeningOn": "Écoute sur",
+    "upstream": "Amont",
+    "model": "Modèle",
+    "smallModel": "Petit modèle",
+    "apiKey": "Clé API",
+    "notSelected": "— non sélectionné —",
+    "notSet": "NON DÉFINIE",
+    "maxTokens": "Nombre max de jetons en sortie",
+    "reasoningEffort": "Effort de raisonnement",
+    "notSent": "(non envoyé)",
+    "temperature": "Température",
+    "clientDecides": "(le client décide)",
+    "forceModel": "Forcer le modèle",
+    "debugLogs": "Journaux de débogage",
+    "configNote": "Seules la clé API et le modèle peuvent être modifiés. Tout le reste est fixé au moment de la compilation."
+  },
+  "envSnippet": {
+    "title": "Configuration de Claude Code",
+    "intro": "Une fois le proxy en cours d'exécution, dans votre terminal :",
+    "copy": "Copier",
+    "copied": "Copié.",
+    "note": "`ANTHROPIC_API_KEY=\"\"` est obligatoire — sinon Claude Code ignore le proxy et appelle Anthropic directement."
+  },
+  "logs": {
+    "title": "Journaux",
+    "filterAll": "Tous",
+    "filterInfo": "Infos+",
+    "filterWarn": "Avertissements+",
+    "filterError": "Erreurs uniquement",
+    "autoScroll": "Défilement auto",
+    "clear": "Effacer",
+    "emptyStopped": "Le proxy n'a pas encore été exécuté.",
+    "emptyFiltered": "Aucun journal à ce niveau."
+  },
+  "settings": {
+    "title": "Paramètres",
+    "subtitle": "Seuls ces deux éléments sont configurables — tout le reste est fixé au moment de la compilation.",
+    "loading": "Chargement…",
+    "apiKeyCardTitle": "Clé API NVIDIA",
+    "apiKeyLabel": "Clé API",
+    "apiKeyHint": "build.nvidia.com → Compte → Clés API. Stockée dans un fichier SQLite local (dans le dossier de données de l'application), non chiffrée.",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "modelCardTitle": "Modèle",
+    "mainModelLabel": "Modèle principal",
+    "smallModelLabel": "Petit modèle / modèle d'arrière-plan",
+    "smallModelHint": "Claude Code demande un modèle « haiku » pour les petites tâches. Laissez vide pour utiliser le modèle principal.",
+    "infoBox": "**La vraie règle pour choisir un modèle pour Claude Code :** le modèle doit prendre en charge les **appels de fonctions / d'outils**. Chaque action de Claude Code — lire un fichier, le modifier, exécuter bash — est un appel d'outil. Sans appel d'outil, le modèle peut seulement parler, pas agir. C'est pourquoi le groupe *Recommended for Claude Code* est listé en premier. Les modèles d'embedding, de parole et de génération d'images ne sont pas éligibles.",
+    "nodeCardTitle": "Environnement d'exécution Node",
+    "nodeIntro": "L'application est livrée avec un Node intégré — dans ce cas, laissez ce champ **vide**, rien à installer. Remplissez-le uniquement si vous avez besoin d'une version spécifique/différente de Node.",
+    "nodePathLabel": "Chemin Node personnalisé (facultatif)",
+    "nodePathHint": "Laissez vide : Node intégré (s'il est présent) ou le `node` du PATH. Le proxy nécessite Node 26+.",
+    "browse": "Parcourir",
+    "check": "Vérifier",
+    "checking": "Vérification…",
+    "save": "Enregistrer",
+    "saved": "Enregistré.",
+    "languageCardTitle": "Langue",
+    "languageLabel": "Langue de l'interface",
+    "portCardTitle": "Port",
+    "portLabel": "Port local",
+    "portHint": "La valeur par défaut est {defaultPort}. Changez-la si ce port est déjà utilisé par autre chose sur votre machine.",
+    "bundledFound": "✓ Node intégré trouvé ({filename}) — rien à installer.",
+    "bundledMissing": "Node intégré non préparé (attendu : {filename}). Exécutez `pnpm fetch:node` avant la compilation, ou renseignez un chemin personnalisé ci-dessous pour utiliser un Node installé sur le système.",
+    "modelHint": "**{count}** modèles vérifiés. Chaque modèle ici est vérifié par rapport à l'exemple fonctionnel de NVIDIA — sans récupération du catalogue en direct.",
+    "themeCardTitle": "Thème de couleur",
+    "themeHint": "Choisissez la couleur d'accent utilisée dans toute l'application.",
+    "autostartCardTitle": "Démarrage",
+    "autostartLabel": "Lancer Manzil au démarrage de mon ordinateur",
+    "autostartHint": "Démarre masqué dans la barre des tâches — ouvrez-le à tout moment depuis l'icône de la barre."
+  },
+  "modelPicker": {
+    "selectPlaceholder": "— sélectionnez un modèle —",
+    "savedGroup": "Enregistré"
+  },
+  "about": {
+    "title": "À propos",
+    "subtitle": "Informations sur l'application et mises à jour.",
+    "version": "Version",
+    "homepage": "Site web",
+    "checkUpdates": "Vérifier les mises à jour",
+    "updateNote": "Ouvre votre navigateur pour vérifier la dernière version.",
+    "description": "Manzil permet à Claude Code d'utiliser les modèles NVIDIA NIM via un proxy local — aucune donnée ne quitte votre machine, à l'exception des appels de modèles eux-mêmes.",
+    "checking": "Vérification…",
+    "upToDate": "Vous utilisez la dernière version.",
+    "updateAvailable": "La mise à jour {version} est disponible.",
+    "downloadInstall": "Télécharger et installer",
+    "installing": "Téléchargement et installation…",
+    "installed": "Installé — redémarrez pour appliquer.",
+    "restart": "Redémarrer maintenant"
+  },
+  "donate": {
+    "title": "Soutenir Manzil",
+    "subtitle": "Aidez à le garder gratuit et maintenu.",
+    "tabCrypto": "Crypto",
+    "tabOther": "Autre",
+    "copyAddress": "Copier l'adresse",
+    "copied": "Copié.",
+    "notConfigured": "Pas encore configuré",
+    "openLink": "Ouvrir",
+    "thankYou": "Merci de soutenir le développement continu !"
+  },
+  "mode": {
+    "label": "Apparence",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "contextMenu": {
+    "copy": "Copier"
+  },
+  "themes": {
+    "green": "Vert",
+    "blue": "Bleu",
+    "indigo": "Indigo",
+    "purple": "Violet",
+    "pink": "Rose",
+    "red": "Rouge",
+    "orange": "Orange",
+    "yellow": "Jaune",
+    "teal": "Sarcelle",
+    "cyan": "Cyan"
+  },
+  "sidebar": {
+    "collapse": "Réduire",
+    "expand": "Développer"
+  },
+  "tray": {
+    "show": "Afficher Manzil",
+    "quit": "Quitter Manzil"
+  }
+}

@@ -10,6 +10,21 @@ short bullets. No full paragraphs.
 
 ---
 
+## 2026-12-08 — release.yml translated to English
+
+- **`.github/workflows/release.yml` fully English now** (comments, step text,
+  and the user-facing `releaseBody` string). Only 3 spots were Roman Urdu:
+  the icons comment, the Node sidecar comment, and the release page text
+  ("Downloads are below — pick the right file for your OS."). YAML verified
+  to parse; no logic changed.
+- **Two factual fixes in the header:** example tag `v1.1.11` → `v1.0.9`
+  (current version is 1.0.8), and "Windows only" → builds for macOS
+  (Apple Silicon + Intel), Linux (x86_64), and Windows (x86_64), matching
+  the matrix.
+- **Uploaded via browser web UI** (commit `f5e23e1`) — workflow files get
+  403/404 for both the stored PAT and the GitHub App, so they cannot be
+  pushed via the API.
+
 ## 2026-12-08 — Docs translated to English; catalog now 13 models; version 1.0.8
 
 - **All .md files translated to English** (user instruction: English only in

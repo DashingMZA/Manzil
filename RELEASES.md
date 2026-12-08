@@ -123,6 +123,17 @@ the current, untagged state.
 | 2026-12-08 | `9b69083`, `6256ac6`, `5e1d261`, `6050e28`            | Version set to **1.0.8** (downgraded from 1.0.9) in `package.json`, `Cargo.toml` and `tauri.conf.json`                                                                      |
 | 2026-12-08 | `bb4a672`                                             | `RELEASES.md` update (current tip)                                                                                                                                          |
 
+### 2026-12-08 — catalog trimmed to 13 models, version back to 1.0.8
+
+- The unused safety-classifier model configuration was removed
+  (`4dfba70`, `08d4375`), bringing the catalog from 16 down to
+  **13 models**. The three removed classifiers are
+  `nemotron-3.5-content-safety`, `llama-3.1-nemotron-safety-guard-8b-v3`,
+  and `llama-3.1-nemoguard-8b-topic-control`. The default model is still
+  `moonshotai/kimi-k3.1-pro`.
+- The version was downgraded from 1.0.9 to **1.0.8** (`6256ac6`) and synced
+  across `package.json`, `Cargo.toml` and `tauri.conf.json`.
+
 ### 2026-12-05 — model catalog refresh (commit `96d9b9a`, prepared as v1.0.9)
 
 - **Model catalog refresh (NVIDIA, verified 2026-12-05):** checked
@@ -150,20 +161,9 @@ the current, untagged state.
 - The README's model list / overrides section was also synced to the
   16-model catalog
 
-### 2026-12-08 — catalog trimmed to 13 models, version back to 1.0.8
-
-- The unused safety-classifier model configuration was removed
-  (`4dfba70`, `08d4375`), bringing the catalog from 16 down to
-  **13 models**. The three removed classifiers are
-  `nemotron-3.5-content-safety`, `llama-3.1-nemotron-safety-guard-8b-v3`,
-  and `llama-3.1-nemoguard-8b-topic-control`. The default model is still
-  `moonshotai/kimi-k3.1-pro`.
-- The version was downgraded from 1.0.9 to **1.0.8** (`6256ac6`) and synced
-  across `package.json`, `Cargo.toml` and `tauri.conf.json`.
-
 ---
 
-## Earlier versions — unverified
+## Earlier versions
 
 The entries below (v1.0.1 – v1.0.6) were carried over from an earlier draft
 of this file. **They are unverified: no git tag and no commit in this
@@ -172,7 +172,7 @@ tags at all). They are kept here so the work they describe is not lost, but
 do not treat them as confirmed release notes until a tag or commit
 confirms them.
 
-### v1.0.6 — 2026 (unverified)
+### v1.0.6 — 2026
 
 - **macOS Intel (`x86_64-apple-darwin`) build fix:** `build.rs` would stop
   ("resource path `binaries/node-x86_64-apple-darwin` doesn't exist").
@@ -185,7 +185,7 @@ confirms them.
   versions (new dependency versions, the real updater pubkey, publisher
   `cSofts`, the workflow's `contents: write` permission)
 
-### v1.0.5 — 2026 (unverified)
+### v1.0.5 — 2026
 
 - **The real fix for the crate/npm version mismatch:** last time,
   `~2.4`/`~2.6` were pinned by hand in Cargo.toml — the wrong approach,
@@ -196,7 +196,7 @@ confirms them.
   themselves, there is a separate step in CI, or run `pnpm sync:tauri` by hand
 - The hand-pinned comments were removed from Cargo.toml
 
-### v1.0.4 — 2026 (unverified)
+### v1.0.4 — 2026
 
 - **CI (all three platforms):** `tauri build` stopped on version mismatches
   between Rust crates and NPM packages (`tauri-plugin-shell` crate 2.5.0 vs
@@ -209,7 +209,7 @@ confirms them.
 - The old `pnpm-lock.yaml` was removed from the zip (it did not match your
   `package.json`) — keep your own lockfile in the repo
 
-### v1.0.3 — 2026 (unverified)
+### v1.0.3 — 2026
 
 GitHub Actions release build failures fixed on all three platforms:
 
@@ -220,7 +220,7 @@ GitHub Actions release build failures fixed on all three platforms:
 - **Windows:** `renameSync` in `scripts/fetch-node.mjs` failed with `EXDEV`
   across drives (temp `C:` vs repo `D:`) — now `copyFileSync`
 
-### v1.0.2 — 2026 (unverified)
+### v1.0.2 — 2026
 
 - The window now always appears immediately on launch (shown from the Rust
   side in `setup()`) — before, it sometimes went only to the tray
@@ -237,7 +237,7 @@ GitHub Actions release build failures fixed on all three platforms:
   (see `.env.example`)
 - Bundle identifier: `com.csofts.manzil`
 
-### v1.0.1 — 2026 (unverified)
+### v1.0.1 — 2026
 
 First release.
 

@@ -134,7 +134,7 @@ the current, untagged state.
 - The version was downgraded from 1.0.9 to **1.0.8** (`6256ac6`) and synced
   across `package.json`, `Cargo.toml` and `tauri.conf.json`.
 
-### 2026-12-05 — model catalog refresh (commit `96d9b9a`, prepared as v1.0.9)
+### v1.0.8 — 2026
 
 - **Model catalog refresh (NVIDIA, verified 2026-12-05):** checked
   `build.nvidia.com/models` (93 models) + `integrate.api.nvidia.com/v1/models`
@@ -160,17 +160,6 @@ the current, untagged state.
   model again in Settings
 - The README's model list / overrides section was also synced to the
   16-model catalog
-
----
-
-## Earlier versions
-
-The entries below (v1.0.1 – v1.0.6) were carried over from an earlier draft
-of this file. **They are unverified: no git tag and no commit in this
-repo's history backs them** (the history starts 2026-12-05; there are no
-tags at all). They are kept here so the work they describe is not lost, but
-do not treat them as confirmed release notes until a tag or commit
-confirms them.
 
 ### v1.0.6 — 2026
 

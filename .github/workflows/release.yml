@@ -1,17 +1,17 @@
 name: Release
 
-# Pushing a git tag that starts with "v" (for example v1.1.11) runs this
+# Pushing a git tag that starts with "v" (for example v1.0.9) runs this
 # workflow — it builds the Windows app and creates a GitHub Release
 # (draft) with the installer, the updater artifacts (latest.json) and
 # the portable ZIP attached.
 #
 # How to trigger it:
-#   git tag v1.1.11
-#   git push origin v1.1.11
+#   git tag v1.0.9
+#   git push origin v1.0.9
 #
-# Windows only: this app targets Windows (bundle targets: ["nsis"] in
-# src-tauri/tauri.conf.json), matching the upstream releases, which ship
-# a Windows installer and a portable ZIP only.
+# Builds for macOS (Apple Silicon + Intel), Linux (x86_64), and Windows
+# (x86_64) — see the matrix below. The release ships an installer per
+# platform, plus the updater artifacts (latest.json).
 #
 # Important GitHub repo secrets (Settings -> Secrets and variables -> Actions):
 #   TAURI_SIGNING_PRIVATE_KEY=(your private key)
@@ -85,22 +85,24 @@ jobs:
       - name: Install frontend dependencies
         run: pnpm install
 
-      # Icons har platform ke liye pehle se repo mein committed hain
-      # (`src-tauri/icons/`), is liye `pnpm app:icon` yahan chalane ki
-      # zaroorat nahi.
+      # Icons for all platforms are already committed in the repo
+      # (`src-tauri/icons/`), so there is no need to run `pnpm app:icon`
+      # here.
 
-      # Node sidecar GitHub runner se download hota hai — GitHub ka
-      # network nodejs.org se seedha bhi tez hota hai, aur har platform
-      # apna hi target fetch karta hai (`fetch-node.mjs` `TARGET_TRIPLE` env
-      # se decide karta hai, neeche dekhein).
-      # `tauri.conf.json` ka `beforeBundleCommand` bhi isay khud chala
-      # leta hai, lekin yahan explicit rakha hai taake agar fail ho to
-      # saaf alag step mein dikhe, build step ke andar dabi hui na rahe.
+      # The Node sidecar is downloaded by the GitHub runner — GitHub's
+      # network is even faster than nodejs.org directly, and each platform
+      # fetches its own target (`fetch-node.mjs` decides from the
+      # `TARGET_TRIPLE` env, see below).
+      # `tauri.conf.json`'s `beforeBundleCommand` would run it on its own
+      # too, but it is kept explicit here so that if it fails, it shows
+      # up in its own separate step instead of staying buried inside the
+      # build step.
       #
-      # TARGET_TRIPLE zaroori hai: `macos-latest` runner Apple Silicon hai, to
-      # `x86_64-apple-darwin` wali leg ko bina isay arm64 ka Node mil jata
-      # tha aur build.rs `binaries/node-x86_64-apple-darwin` na milne par
-      # ruk jata tha. Ab script host se nahi, is matrix target se chunti hai.
+      # TARGET_TRIPLE is required: the `macos-latest` runner is Apple
+      # Silicon, so without it the `x86_64-apple-darwin` leg would get an
+      # arm64 Node and build.rs would stop, unable to find
+      # `binaries/node-x86_64-apple-darwin`. Now the script picks from
+      # this matrix target, not from the host.
       - name: Fetch bundled Node sidecar for this target
         env:
           TARGET_TRIPLE: ${{ matrix.target }}
@@ -115,7 +117,7 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           releaseName: "Manzil ${{ github.ref_name }}"
-          releaseBody: "Downloads neeche hain — apne OS ke hisaab se sahi file le lo."
+          releaseBody: "Downloads are below — pick the right file for your OS."
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}

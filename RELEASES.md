@@ -96,7 +96,7 @@ Version numbering: **sequential patch bumps** — 1.0.1, 1.0.2, 1.0.3 ... Har
 release par teeno files (`package.json`, `src-tauri/tauri.conf.json`,
 `src-tauri/Cargo.toml`) mein version exactly same rakhein aur 1 badhayein.
 
-### v1.0.9 — 2026-12-05
+### v1.0.8 — 2026-12-08
 
 - **Model catalog refresh (NVIDIA, 2026-12-05 verify):** `build.nvidia.com/models`
   (93 models) + `integrate.api.nvidia.com/v1/models` (31 models) + har naye

@@ -1,6 +1,6 @@
-# Manzil (manzil.bond)
+# Manzil (NVIDIA NIM -> Claude Code)
 
-A Tauri 2 desktop app for running NVIDIA NIM models inside **Claude Code**.
+A desktop app for running NVIDIA NIM models inside **Claude Code**.
 
 > **For AI agents:** before working in this repo, read `CLAUDE.md`,
 > `AGENT.md`, and `SKILLS.md`, and update `MEMORY.md` after every change.

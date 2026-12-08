@@ -1,12 +1,12 @@
 # CLAUDE.md
 
-Ye file Claude Code ke liye hai jab wo is repo ke andar kaam kare. Yahan diya
-har rule **mandatory** hai — request mein na likha ho tab bhi follow karna hai.
+This file is for Claude Code when working inside this repo. Every rule given
+here is **mandatory** — follow it even if it is not written in the request.
 
-## Project ek nazar mein
+## Project at a glance
 
-**Manzil** (domain: manzil.bond) — NVIDIA NIM models ko Claude Code mein chalane ke liye ek
-Tauri 2 desktop app.
+**Manzil** (domain: manzil.bond) — a Tauri 2 desktop app for running NVIDIA
+NIM models in Claude Code.
 
 ```
 Claude Code --(Anthropic /v1/messages)--> proxy.js --(OpenAI /v1/chat/completions)--> NVIDIA
@@ -17,106 +17,109 @@ Claude Code --(Anthropic /v1/messages)--> proxy.js --(OpenAI /v1/chat/completion
 - Storage: SQLite (`tauri-plugin-sql`)
 - Proxy: `src-tauri/resources/proxy.js` — zero-dependency Node script
 
-Poori architecture ke liye `README.md` padhein. Ye file sirf **kaam karne ke
-tareeqe** ke baare mein hai.
+Read `README.md` for the full architecture. This file is only about the
+**way of working**.
 
-## MEMORY.md — sab se zaroori rule
+## MEMORY.md — the most important rule
 
-**Har baar jab koi cheez banayein, badlein, ya koi faisla lein, `MEMORY.md`
-mein turant likh dein.** Kaam khatam hone ka intezaar mat karein — har step ke
-baad likhein, warna context window khatam hone par ye jaankari kho jayegi.
+**Every time you build something, change something, or make a decision,
+write it in `MEMORY.md` immediately.** Do not wait for the work to finish —
+write after every step, otherwise this information will be lost when the
+context window runs out.
 
-Kya likhna hai:
-- Naya file/component/module banaya → ek line: kya banaya, kahan, kyun
-- Koi architectural faisla liya (e.g. "SQLite ke bajaye JSON file istemal ki
-  kyunki X") → faisla + reason
-- Koi bug fix kiya jo dobara ho sakta hai → symptom + fix
-- Koi cheez jo abhi incomplete/TODO hai → saaf likhein ke kya baaki hai
-- User ne koi permanent preference bataya (e.g. "hamesha pnpm istemal karna",
-  "comments Roman Urdu mein likhna") → `MEMORY.md` ke "Preferences" section
-  mein daal dein
+What to write:
 
-Format: chhota, dated, bullet-point. Poore paragraphs mat likhein — agla
-session (chahe Claude Code ho ya koi aur) ise jaldi scan kar sake.
+- Created a new file/component/module → one line: what, where, why
+- Made an architectural decision (e.g. "used a JSON file instead of SQLite
+  because X") → decision + reason
+- Fixed a bug that could recur → symptom + fix
+- Something still incomplete/TODO → write clearly what remains
+- User stated a permanent preference (e.g. "always use pnpm",
+  "write comments in Roman Urdu") → put it in the "Preferences" section of
+  `MEMORY.md`
+
+Format: short, dated, bullet-point. Do not write whole paragraphs — the next
+session (whether Claude Code or something else) should be able to scan it
+quickly.
 
 ```markdown
 ### 2026-09-16
-- Added a model-catalog hook (ab hata diya gaya — catalog `models.ts` mein hardcoded hai).
-- Decision: proxy zero-dependency rakha (no express/axios) taake Tauri
-  bundle mein node_modules na ghusana pade.
-- TODO: API key abhi plain SQLite mein hai; stronghold plugin add karna
-  baaki hai agar encryption chahiye.
+
+- Added a model-catalog hook (since removed — the catalog is hardcoded in `models.ts`).
+- Decision: kept the proxy zero-dependency (no express/axios) so node_modules
+  does not have to be bundled into the Tauri bundle.
+- TODO: API key is still in plain SQLite; adding the stronghold plugin is
+  pending if encryption is wanted.
 ```
 
-`MEMORY.md` file-size capped nahi honi chahiye — agar bohot bhaari ho jaye to
-purani entries ko summarize kar ke ek "## Archive" section mein condense kar
-dein, lekin decisions aur unresolved TODOs kabhi mat hataayein.
+`MEMORY.md` should not be file-size capped — if it gets too heavy, summarize
+old entries and condense them into a "## Archive" section, but never remove
+decisions and unresolved TODOs.
 
-## Kaam karne ka tareeqa
+## Way of working
 
-1. **Pehle `MEMORY.md` aur `README.md` padhein** — is se pata chalega pichla
-   context kya tha, koi decision pehle se liya ja chuka hai ya nahi.
-2. **`AGENT.md` ke coding conventions follow karein** (naming, file placement,
+1. **Read `MEMORY.md` and `README.md` first** — this shows what the
+   previous context was and whether a decision was already made.
+2. **Follow the coding conventions in `AGENT.md`** (naming, file placement,
    comment style).
-3. **`SKILLS.md` check karein** — agar task kisi documented pattern se milta
-   hai (e.g. naya Tauri command add karna, naya hook banana) to wahi pattern
-   repeat karein, naya invent na karein.
-4. Kaam karein.
-5. **`MEMORY.md` update karein** — is step ko kabhi skip na karein.
-6. Agar user ne koi naya standing rule diya ho ("hamesha X karna"), usay is
-   `CLAUDE.md` ya `MEMORY.md` ke Preferences section mein bhi likh dein, taake
-   agli baar bhi yaad rahe.
+3. **Check `SKILLS.md`** — if the task matches a documented pattern (e.g.
+   adding a new Tauri command, creating a new hook), repeat that pattern;
+   do not invent a new one.
+4. Do the work.
+5. **Update `MEMORY.md`** — never skip this step.
+6. If the user has given a new standing rule ("always do X"), write it in
+   this `CLAUDE.md` or in the Preferences section of `MEMORY.md` as well,
+   so it is remembered next time.
 
-## Hard constraints (badlein nahi, sirf reference se)
+## Hard constraints (do not change, reference only)
 
-- `src-tauri/resources/proxy.js` **zero-dependency** rehni chahiye — koi
-  `require()` npm package ka nahi. Agar koi feature add karni ho jisay
-  dependency chahiye, pehle `MEMORY.md` mein likhein ke ye constraint tod rahe
-  hain aur kyun.
-- `proxy.js` Rust binary ke andar `include_str!` se embed hai
-  (`src-tauri/src/proxy.rs`), file-path se load nahi hoti — ye jaan-boojh kar
-  hai (Tauri ka dev-mode resource resolver Windows par galat path deta tha).
-  Isay wapas file-resolve pattern par mat le jana.
-- Proxy do tareeqon se chal sakta hai: bundled Node **sidecar**
-  (`src-tauri/binaries/`, `pnpm fetch:node` se stage hoti hai) ya system
-  Node (fallback). Naya kaam is dono paths ko sync rakhe — `proxy.rs` ke
-  `RunningProxy` enum ke dono variants (`Sidecar`, `System`) handle karna
-  na bhoolein.
-- API key, model, aur port UI se configurable hain (SQLite mein save). Baaki
-  settings `src-tauri/src/config.rs` mein hardcoded rehni chahiye — naya
-  settings-page field na banayein jab tak explicitly na kaha jaye.
-- Frontend `output: "export"` (static) rehna chahiye. Koi API route, koi SSR,
-  koi server action add na karein — Tauri Node server nahi chalata.
-- **Har delivery ke saath version 3 jagah sync honi chahiye** (user ka
+- `src-tauri/resources/proxy.js` must stay **zero-dependency** — no
+  `require()` of an npm package. If a feature needs a dependency, first
+  write in `MEMORY.md` that you are breaking this constraint and why.
+- `proxy.js` is embedded in the Rust binary via `include_str!`
+  (`src-tauri/src/proxy.rs`), not loaded from a file path — this is
+  deliberate (Tauri's dev-mode resource resolver gave the wrong path on
+  Windows). Do not move it back to the file-resolve pattern.
+- The proxy can run two ways: bundled Node **sidecar**
+  (`src-tauri/binaries/`, staged by `pnpm fetch:node`) or system Node
+  (fallback). Keep new work in sync across both paths — do not forget to
+  handle both variants (`Sidecar`, `System`) of the `RunningProxy` enum in
+  `proxy.rs`.
+- API key, model, and port are configurable from the UI (saved in SQLite).
+  Other settings must stay hardcoded in `src-tauri/src/config.rs` — do not
+  create a new settings-page field unless explicitly asked.
+- The frontend must stay `output: "export"` (static). Do not add any API
+  route, SSR, or server action — Tauri does not run a Node server.
+- **With every delivery, the version must be in sync in 3 places** (user's
   standing instruction): `package.json`, `src-tauri/tauri.conf.json`,
-  `src-tauri/Cargo.toml` — teeno mein exactly same version string.
-  **Hamesha sirf patch number +1** (1.0.2 → 1.0.3 → 1.0.4 ...) — change
-  chhota ho ya bada, minor/major kabhi na badhayein (user ne explicitly
-  kaha: 1.0.1 se shuru, har baar 1 aage). `RELEASES.md` changelog mein har
-  version ki entry add karna na bhoolein.
-- **`src-tauri/Cargo.lock` repo/zip mein NAHI dena** (user ka instruction —
-  cargo khud banata hai run/install par). Gitignored hai.
-- **Bundle identifier hamesha `com.csofts.manzil`** (`tauri.conf.json`).
-  Kabhi badalna nahi.
-- **UI ka koi bhi text hardcoded nahi** — har string `src/locales/*.json`
-  (5 languages) mein. Tray menu bhi: Rust side `src/locales/*.json` ko
-  `include_str!` se embed kar ke `tray.show`/`tray.quit` padhta hai
-  (`src-tauri/src/tray.rs`) — alag Rust translation table nahi.
-- **Tauri plugins: Rust crate aur NPM package ka major.minor same hona
-  chahiye** — `tauri build`/`dev` mismatch par fail hota hai. Cargo.lock nahi
-  hai aur NPM side `^` se float karti hai, to dono alag latest utha lete
-  hain. **Cargo.toml mein Tauri crate versions haath se pin NA karein** (ek
-  baar kiya tha, galat nikla) — `scripts/sync-tauri-versions.mjs` unhein
-  `node_modules` ke asal versions se `~X.Y` par set karta hai
-  (`app:dev`/`app:build` aur `release.yml` chalate hain; haath se
-  `pnpm sync:tauri`). Naya Tauri plugin add karo to NPM package aur Cargo
-  crate dono add karo (naam mapping: `@tauri-apps/plugin-X` ->
-  `tauri-plugin-X`) — sync script baaki sambhal leta hai.
-- **`fetch-node.mjs` target-driven hai, host-driven nahi.** Sidecar ka
-  naam `node-<target-triple>` hona zaroori hai aur `build.rs` ise build se
-  pehle dhoondta hai. CI mein `fetch:node` step ko `TARGET_TRIPLE:
-  ${{ matrix.target }}` dena zaroori hai (macOS runner arm64 hai — warna Intel
-  leg ko galat Node milta hai). Naya matrix target add karo to
-  `PLATFORM_MAP` mein bhi entry do.
-- **`package.json` user ki di hui file hai** — dependency versions apni
-  marzi se na badlein; sirf zaroorat par naye packages add karein.
+  `src-tauri/Cargo.toml` — exactly the same version string in all three.
+  **Always bump only the patch number +1** (1.0.2 → 1.0.3 → 1.0.4 ...) —
+  whether the change is small or big, never bump minor/major (user said
+  explicitly: started at 1.0.1, +1 every time). Do not forget to add an entry
+  for every version in the `RELEASES.md` changelog.
+- **Do NOT ship `src-tauri/Cargo.lock` in the repo/zip** (user's
+  instruction — cargo generates it itself on run/install). It is gitignored.
+- **Bundle identifier is always `com.csofts.manzil`** (`tauri.conf.json`).
+  Never change it.
+- **No UI text is hardcoded** — every string lives in `src/locales/*.json`
+  (5 languages). The tray menu too: the Rust side embeds
+  `src/locales/*.json` via `include_str!` and reads `tray.show`/`tray.quit`
+  from it (`src-tauri/src/tray.rs`) — no separate Rust translation table.
+- **Tauri plugins: the Rust crate and NPM package major.minor must
+  match** — `tauri build`/`dev` fails on mismatch. There is no Cargo.lock
+  and the NPM side floats with `^`, so both pick up different latests.
+  **Do NOT pin Tauri crate versions by hand in Cargo.toml** (did it once,
+  turned out wrong) — `scripts/sync-tauri-versions.mjs` sets them from the
+  actual versions in `node_modules` to `~X.Y` (`app:dev`/`app:build` and
+  `release.yml` run it; run `pnpm sync:tauri` by hand). When adding a new
+  Tauri plugin, add both the NPM package and the Cargo crate (name mapping:
+  `@tauri-apps/plugin-X` -> `tauri-plugin-X`) — the sync script handles the
+  rest.
+- **`fetch-node.mjs` is target-driven, not host-driven.** The sidecar must
+  be named `node-<target-triple>` and `build.rs` looks for it before the
+  build. In CI the `fetch:node` step must be given `TARGET_TRIPLE:
+${{ matrix.target }}` (the macOS runner is arm64 — otherwise the Intel
+  leg gets the wrong Node). When adding a new matrix target, also add an
+  entry in `PLATFORM_MAP`.
+- **`package.json` is a user-provided file** — do not change dependency
+  versions on your own; only add new packages when needed.

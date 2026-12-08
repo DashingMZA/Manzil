@@ -11,6 +11,6 @@
 
 ## Checklist
 
-- [ ] Code typechecks (`pnpm build:api` and `tsc --noEmit` in app)
+- [ ] Code typechecks and lints (`pnpm lint` and `pnpm typecheck`)
 - [ ] Formatted with Prettier
 - [ ] Tested locally

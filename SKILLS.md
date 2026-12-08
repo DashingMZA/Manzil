@@ -1,203 +1,220 @@
 # SKILLS.md
 
-Is repo mein baar-baar aane wale kaamon ke liye step-by-step patterns. Naya
-kaam shuru karne se pehle check karein ke yahan koi matching skill hai —
-agar hai to wahi follow karein, naya tareeqa invent na karein.
+Step-by-step patterns for the recurring jobs in this repo. Before starting
+a new job, check whether a matching skill exists here — if one does, follow
+it; do not invent a new approach.
 
-Har skill ke aakhir mein "Memory" line hai — is se yaad rahega ke `MEMORY.md`
-mein kya likhna hai jab skill istemal karein.
+At the end of every skill there is a "Memory" line — it reminds you what to
+write in `MEMORY.md` when you use that skill.
+
+## Skills at a glance
+
+| Skill                                                        | What it covers                                                                                   |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| Add a new Tauri command                                      | Rust command → `invoke_handler` → typed `tauri.ts` wrapper                                       |
+| Add a new SQLite table / column                              | New migration (never edit an old one) → types → `db.ts`                                          |
+| Add a new settings-page field                                | Only when the user explicitly asked; types → `KEYS` map → UI → proxy param                       |
+| Handle a new Anthropic↔OpenAI translation case in `proxy.js` | Request + both response paths (streaming and non-streaming)                                      |
+| Add a new model (`models.ts` + `proxy.js` — BOTH)            | Two files, ids must match exactly; values only from NVIDIA's own example                         |
+| Add a new theme                                              | CSS variables → `theme.ts` → all 5 locale files                                                  |
+| Add / change UI text (i18n)                                  | `en.json` first, then the other 4 locales in lockstep; `t()`, `renderRich`, `interpolate`, `fmt` |
+| Add a new model to the overrides table (`proxy.js`)          | Per-model reasoning config; never guess one model's values from another's                        |
+| Generate icons (before a build)                              | `pnpm app:icon` from a square PNG                                                                |
 
 ---
 
-## Skill: Naya Tauri command add karna
+## Skill: Add a new Tauri command
 
-1. Jis module se related hai wahan function likhein (`proxy.rs`, `config.rs`,
-   ya naya module banayein agar koi maujooda fit nahi baithta).
-2. `#[tauri::command]` attribute lagayein, `Result<T, String>` return karein.
-3. `main.rs` ke `invoke_handler(tauri::generate_handler![...])` list mein add
-   karein.
-4. `src/lib/tauri.ts` mein typed wrapper add karein:
+1. Write the function in the module it relates to (`proxy.rs`, `config.rs`,
+   or create a new module if no existing one fits).
+2. Add the `#[tauri::command]` attribute and return `Result<T, String>`.
+3. Add it to the `invoke_handler(tauri::generate_handler![...])` list in
+   `main.rs`.
+4. Add a typed wrapper in `src/lib/tauri.ts`:
    ```ts
    export const myCommand = (args: X) => invoke<Y>("my_command", args);
    ```
-5. Agar naya permission chahiye (fs, dialog, etc.), `src-tauri/capabilities/default.json`
-   mein add karein.
-6. Component mein seedha `invoke` nahi, `tauri.ts` ke wrapper se call karein.
+5. If a new permission is needed (fs, dialog, etc.), add it in
+   `src-tauri/capabilities/default.json`.
+6. In a component, do not call `invoke` directly — call it through the
+   `tauri.ts` wrapper.
 
-**Memory:** naya command ka naam, kis file mein, kya karta hai.
-
----
-
-## Skill: Naya SQLite table / column add karna
-
-1. `main.rs` ke `migrations()` function mein **nayi** `Migration` entry add
-   karein, `version` ek badhaein. Purani migration edit mat karein.
-2. `src/lib/types.ts` mein matching TS interface add/update karein.
-3. `src/lib/db.ts` mein load/save functions likhein — component se seedha
-   query na karein.
-4. Agar setting user-facing hai, `useSettings.ts` ke `Settings` interface aur
-   `KEYS` map mein add karein.
-
-**Memory:** naya table/column, uska purpose, migration version number.
+**Memory:** the new command's name, which file it is in, what it does.
 
 ---
 
-## Skill: Naya settings-page field add karna
+## Skill: Add a new SQLite table / column
 
-Pehle confirm karein ke user ne explicitly maanga hai — `CLAUDE.md` ka rule
-hai ke settings sirf API key + model tak mahdood rahe.
+1. In the `migrations()` function in `main.rs`, add a **new** `Migration`
+   entry and bump the `version` by one. Never edit an old migration.
+2. Add/update the matching TS interface in `src/lib/types.ts`.
+3. Write load/save functions in `src/lib/db.ts` — do not query directly
+   from a component.
+4. If the setting is user-facing, add it to the `Settings` interface and
+   the `KEYS` map in `useSettings.ts`.
 
-1. `Settings` interface (`src/lib/types.ts`) mein field add karein.
-2. `useSettings.ts` ke `KEYS` map mein DB key add karein.
-3. `settings/page.tsx` mein `<Field>` component se UI add karein.
-4. Agar proxy ko ye value chahiye, `proxy.rs` ke `start_proxy` command mein
-   parameter add karein aur `.env()` call mein pass karein.
-
-**Memory:** naya field, kis maqsad ke liye, user ne kab maanga.
-
----
-
-## Skill: `proxy.js` mein naya Anthropic↔OpenAI translation case handle karna
-
-`proxy.js` zero-dependency hai — koi import add na karein. Ye Rust binary ke
-andar `include_str!` se embed hai (`proxy.rs`) — file edit karne ke baad
-Rust rebuild zaroori hai, sirf `.js` file save karna kaafi nahi (koi hot
-reload nahi).
-
-1. Request side: `anthropicToOpenAI()` function mein naya block-type case add
-   karein.
-2. Response side: `openaiToAnthropic()` (non-streaming) aur `pipeStream()`
-   (streaming) **dono** ko update karein — inka logic duplicate hai, ek bhool
-   jana bug banata hai.
-3. Mock upstream server ke against manually test karein (README ka test
-   pattern dekhein) — ye sabse aam jagah hai jahan silent breakage hoti hai.
-
-**Memory:** kaunsa naya case, kya edge-case trigger karta hai, test kaise
-kiya.
+**Memory:** the new table/column, its purpose, the migration version number.
 
 ---
 
-## Skill: Naya model add karna (models.ts + proxy.js — DONO)
+## Skill: Add a new settings-page field
 
-Model catalog hardcoded hai, live fetch nahi. Naya model **do jagah** add
-hota hai aur dono ke ids exactly match hone chahiye:
+First confirm the user explicitly asked for it — the rule in `CLAUDE.md`
+is that settings stay limited to API key + model only.
 
-1. `src-tauri/resources/proxy.js` ke `MODEL_OVERRIDES` mein entry (request
-   shape / reasoning fields / `maxTokensCeiling` / `seed`) — dekhein "Model
-   overrides table" skill. Sirf NVIDIA ke apne working example se values lein.
-2. `src/lib/models.ts` ke `MODEL_CATALOG` mein entry: `category` aur
-   `agentic` **haath se** set karein. `agentic: true` sirf tab jab model tool
-   calling support karta ho (safety classifiers / vision-only models `false`).
-3. Match verify karein: dono files ke ids ka diff nikalein (pichle session mein
-   ek chhota node script se 20/20 match check kiya tha).
+1. Add the field to the `Settings` interface (`src/lib/types.ts`).
+2. Add the DB key to the `KEYS` map in `useSettings.ts`.
+3. Add the UI in `settings/page.tsx` with the `<Field>` component.
+4. If the proxy needs this value, add a parameter to the `start_proxy`
+   command in `proxy.rs` and pass it in the `.env()` call.
 
-Jo models `/v1/chat/completions` use hi nahi karte (jaise paligemma,
-kumo-relational) unhe add na karein — proxy se kaam nahi karenge.
-
-**Memory:** naya model id, agentic true/false ka reason, example ka source.
+**Memory:** the new field, what it is for, when the user asked for it.
 
 ---
 
-## Skill: Naya theme add karna
+## Skill: Handle a new Anthropic↔OpenAI translation case in `proxy.js`
 
-1. `src/app/globals.css` mein `:root[data-theme="naam"] { --accent; --accent-hover; --on-accent }`
-   line add karein (`--on-accent` = accent ke upar text ka rang — bright accent par
-   dark, gehre accent par white).
-2. `src/lib/theme.ts` ke `THEMES` mein `{ id, swatch }` add karein.
-3. **Har** locale file (`en/ur/de/ar/hi.json`) ke `themes` object mein `naam` ka
-   translation add karein.
+`proxy.js` is zero-dependency — do not add any import. It is embedded in
+the Rust binary via `include_str!` (`proxy.rs`) — after editing the file a
+Rust rebuild is required; just saving the `.js` file is not enough (there
+is no hot reload).
 
-**Memory:** naya theme id aur accent hex.
+1. Request side: add the new block-type case in the `anthropicToOpenAI()`
+   function.
+2. Response side: update **both** `openaiToAnthropic()` (non-streaming) and
+   `pipeStream()` (streaming) — their logic is duplicated, and forgetting
+   one creates a bug.
+3. Test manually against a mock upstream server (see the test pattern in
+   the README) — this is the most common place where silent breakage happens.
 
----
-
-## Skill: Naya UI text add/badalna (i18n)
-
-Is app mein har UI string translated hai — koi bhi naya text hardcode na
-karein, `t()` se laayein.
-
-1. `src/locales/en.json` mein naya key add karein (dot-path nested object,
-   jaisa `settings.newField`).
-2. **Foran** baaki 4 files (`ur.json`, `de.json`, `ar.json`, `hi.json`) mein
-   bhi wahi key add karein — inka structure hamesha English ke saath 100%
-   match hona chahiye (koi missing/extra key nahi). Naya locale add karna ho
-   to `src/locales/index.ts` ke `locales` object aur `LOCALE_NAMES` mein bhi
-   add karein; RTL script ho to `RTL_LOCALES` set mein bhi.
-3. Component mein `const { t } = useI18n();` (`@/components/I18nProvider`
-   se) le kar `t("group.key")` use karein.
-4. Bold/italic/code chahiye ho to locale string mein hi
-   `**bold**` / `*italic*` / `` `code` `` likhein aur component mein
-   `renderRich(t("..."))` se render karein — har translation apni jagah
-   emphasis khud carry karti hai, JSX todne ki zaroorat nahi.
-5. Kisi JSX element (jaisa `<Link>`) ko translated sentence ke beech mein
-   daalna ho to locale string mein `{tokenName}` rakhein aur
-   `interpolate(t("..."), { tokenName: <Link>...</Link> })` use karein
-   (dekhein `page.tsx` ka `setupWarning`).
-6. Number/string values inject karni hon (jaisa model count) to
-   `fmt(t("..."), { count: n })` use karein — `{count}` token replace ho
-   jayega.
-
-**Memory:** naya key kahan add kiya, kaunse 5 (ya zyada) locales update kiye.
+**Memory:** which new case, what edge case triggers it, how it was tested.
 
 ---
 
-## Skill: Model overrides table (proxy.js) mein naya model add karna
+## Skill: Add a new model (`models.ts` + `proxy.js` — BOTH)
 
-Jab koi naya NVIDIA model non-standard request/response shape maange
-(reasoning ke liye alag field, ya safety-model jaisa feature-config), usay
-`proxy.js` ke `MODEL_OVERRIDES` object mein add karein — code translation
-logic (`anthropicToOpenAI`) ko chhedne ki zaroorat nahi.
+The model catalog is hardcoded, not live-fetched. A new model is added in
+**two places**, and the ids in both must match exactly:
 
-**Zaroori sabaq (production bug se):** kabhi bhi ek model ki reasoning_effort
-value doosre model par "guess" na karein, chahe dono similar lagein. Kimi K3
-sirf `low`/`high`/`max` accept karta hai (`medium` par `400` deta hai) — koi
-universal scale nahi hai jise assume kiya ja sake. Har model ki value uske
-**apne** NVIDIA example se lein, hardcoded/fixed rakhein — global setting se
-in models ko bilkul unaffected rehna chahiye.
+1. An entry in `MODEL_OVERRIDES` in `src-tauri/resources/proxy.js`
+   (request shape / reasoning fields / `maxTokensCeiling` / `seed`) — see
+   the "Model overrides table" skill. Take values only from NVIDIA's own
+   working example.
+2. An entry in `MODEL_CATALOG` in `src/lib/models.ts`: set `category` and
+   `agentic` **by hand**. `agentic: true` only when the model supports tool
+   calling (safety classifiers / vision-only models are `false`).
+3. Verify the match: diff the ids from both files (in a previous session a
+   small node script checked a 20/20 match).
 
-1. NVIDIA ke official code example se exact fields confirm karein (docs se
-   bhi verify karein agar mumkin ho — sirf example code par bharosa na karein,
-   kabhi kabhi placeholder values hoti hain).
-2. **Pehle decide karein: model reasoning support karta hai ya nahi?**
-   - Nahi karta (example mein koi reasoning field kahin nahi hai) →
-     `{ mode: "none" }`. Global `REASONING_EFFORT` bhi is model tak nahi
-     pahunchni chahiye.
-   - Top-level `reasoning_effort` string leta hai → `reasoningEffortValue:
-     "max"` (ya jo bhi exact value NVIDIA ke example mein hai) — **fixed**,
-     global setting se koi lena dena nahi.
-   - Nested `chat_template_kwargs` mein effort chahiye → wahan bhi seedha
-     wahi fixed value likhein (`reasoning_effort: "high"` jaisa), koi
-     `REASONING_EFFORT` reference nahi.
-3. `MODEL_OVERRIDES["model/id"]` mein baaki entries add karein:
-   - `dropTopLevelReasoningEffort: true` — top-level field hata do (jab
-     `chatTemplateKwargs`/`reasoningBudget` route use ho raha ho)
-   - `chatTemplateKwargs: () => ({...})` — `chat_template_kwargs` mein
-     merge karne wali fields
-   - `reasoningBudget: true` — top-level `reasoning_budget` bhejna ho
-     (`REASONING_BUDGET` env var se)
-4. Agar response ka reasoning field alag naam se aata ho (jaisa `reasoning`
-   bajaye `reasoning_content`), `openaiToAnthropic()` aur `pipeStream()`
-   dono jagah check karein — dono independently parse karte hain.
-5. Mock upstream server ke against test karein: kam se kam 2-3 alag global
-   `REASONING_EFFORT` values ke saath (taake confirm ho model ki fixed
-   value in sab mein SAME rehti hai, global se change nahi hoti) — dekhein
-   is session ka test pattern (10 cases, 4 global settings, sab pass hue).
-   **Agar mumkin ho to ek real NVIDIA API call se bhi confirm karein** —
-   ye bug pehli baar sirf real request se pakda gaya tha, mock test se
-   nahi (mock sirf shape verify karta hai, value ki validity nahi).
+Do not add models that do not use `/v1/chat/completions` at all (such as
+paligemma, kumo-relational) — they will not work through the proxy.
 
-**Memory:** naya model, `mode: "none"` ya `reasoningEffortValue` kya di,
-docs/real-request se verify kiya ya sirf example code se assume kiya.
+**Memory:** the new model id, the reason for agentic true/false, the
+example's source.
 
 ---
 
-## Skill: Icons generate karna (build se pehle)
+## Skill: Add a new theme
+
+1. In `src/app/globals.css`, add a
+   `:root[data-theme="name"] { --accent; --accent-hover; --on-accent }`
+   line (`--on-accent` = the color of text on top of the accent — dark on a
+   bright accent, white on a deep accent).
+2. Add `{ id, swatch }` to `THEMES` in `src/lib/theme.ts`.
+3. Add a translation for `name` in the `themes` object of **every** locale
+   file (`en/ur/de/ar/hi.json`).
+
+**Memory:** the new theme id and accent hex.
+
+---
+
+## Skill: Add / change UI text (i18n)
+
+Every UI string in this app is translated — never hardcode any new text,
+get it through `t()`.
+
+1. Add the new key in `src/locales/en.json` (dot-path nested object, like
+   `settings.newField`).
+2. **Immediately** add the same key in the other 4 files (`ur.json`,
+   `de.json`, `ar.json`, `hi.json`) too — their structure must always match
+   English 100% (no missing/extra key). To add a new locale, also add it to
+   the `locales` object and `LOCALE_NAMES` in `src/locales/index.ts`; if it
+   is an RTL script, also add it to the `RTL_LOCALES` set.
+3. In the component, take `const { t } = useI18n();` (from
+   `@/components/I18nProvider`) and use `t("group.key")`.
+4. If you need bold/italic/code, write `**bold**` / `*italic*` / `` `code` ``
+   in the locale string itself and render it in the component with
+   `renderRich(t("..."))` — every translation carries its own emphasis in
+   place, no need to break up the JSX.
+5. To put a JSX element (like a `<Link>`) in the middle of a translated
+   sentence, keep a `{tokenName}` in the locale string and use
+   `interpolate(t("..."), { tokenName: <Link>...</Link> })`
+   (see `setupWarning` in `page.tsx`).
+6. To inject number/string values (like a model count), use
+   `fmt(t("..."), { count: n })` — the `{count}` token will be replaced.
+
+**Memory:** where the new key was added, which 5 (or more) locales were updated.
+
+---
+
+## Skill: Add a new model to the model overrides table (`proxy.js`)
+
+When a new NVIDIA model needs a non-standard request/response shape (a
+different field for reasoning, or a feature-config like a safety model),
+add it to the `MODEL_OVERRIDES` object in `proxy.js` — there is no need to
+touch the code translation logic (`anthropicToOpenAI`).
+
+**Essential lesson (from a production bug):** never "guess" one model's
+reasoning_effort value onto another model, even if they look similar. Kimi K3
+only accepts `low`/`high`/`max` (it returns `400` on `medium`) — there is no
+universal scale you can assume. Take every model's value from **its own**
+NVIDIA example, keep it hardcoded/fixed — these models must stay completely
+unaffected by the global setting.
+
+1. Confirm the exact fields from NVIDIA's official code example (verify
+   against the docs too if possible — do not rely on example code alone,
+   it sometimes has placeholder values).
+2. **First decide: does the model support reasoning or not?**
+   - It does not (no reasoning field anywhere in the example) →
+     `{ mode: "none" }`. The global `REASONING_EFFORT` must not reach this
+     model either.
+   - It takes a top-level `reasoning_effort` string → `reasoningEffortValue:
+"max"` (or whatever exact value is in NVIDIA's example) — **fixed**,
+     nothing to do with the global setting.
+   - It needs the effort nested in `chat_template_kwargs` → write the same
+     fixed value directly there too (like `reasoning_effort: "high"`), no
+     `REASONING_EFFORT` reference.
+3. Add the remaining entries in `MODEL_OVERRIDES["model/id"]`:
+   - `dropTopLevelReasoningEffort: true` — drop the top-level field (when
+     the `chatTemplateKwargs`/`reasoningBudget` route is being used)
+   - `chatTemplateKwargs: () => ({...})` — fields to merge into
+     `chat_template_kwargs`
+   - `reasoningBudget: true` — to send a top-level `reasoning_budget`
+     (from the `REASONING_BUDGET` env var)
+4. If the response's reasoning field comes under a different name (like
+   `reasoning` instead of `reasoning_content`), check both
+   `openaiToAnthropic()` and `pipeStream()` — both parse independently.
+5. Test against a mock upstream server: with at least 2–3 different global
+   `REASONING_EFFORT` values (to confirm the model's fixed value stays the
+   SAME across all of them and does not change with the global one) — see
+   this session's test pattern (10 cases, 4 global settings, all passed).
+   **If possible, also confirm with a real NVIDIA API call** — this bug was
+   first caught only by a real request, not by a mock test (a mock only
+   verifies the shape, not whether the value is valid).
+
+**Memory:** the new model, what `mode: "none"` or `reasoningEffortValue`
+was given, whether it was verified from docs/a real request or only assumed
+from example code.
+
+---
+
+## Skill: Generate icons (before a build)
 
 ```bash
 pnpm app:icon ./logo.png
 ```
 
-Koi bhi square PNG (512px+). `src-tauri/icons/` mein saare sizes ban jayenge.
-Ye har baar chalayein jab logo badle.
+Any square PNG (512px+). All sizes will be created in `src-tauri/icons/`.
+Run this every time the logo changes.
 
-**Memory:** logo kab/kyun badla (agar badla).
+**Memory:** when/why the logo changed (if it changed).

@@ -10,6 +10,19 @@ short bullets. No full paragraphs.
 
 ---
 
+## 2026-12-08 — Sindhi, Balochi, and Pashto locales added (17 languages total)
+
+- **Three new locale files:** `sd.json` (Sindhi, سنڌي), `bal.json`
+  (Balochi, بلوچی), `ps.json` (Pashto, پښتو) — all Perso-Arabic script,
+  all RTL. Full 123-key translations from en.json, placeholders intact.
+- **Wiring (`src/locales/index.ts`):** all 17 locales imported; `bal`,
+  `ps`, `sd` added to `RTL_LOCALES`; native-script `LOCALE_NAMES`.
+  Settings dropdown reads `LOCALE_CODES`/`LOCALE_NAMES`, so no other
+  frontend change was needed.
+- **Tray (`src-tauri/src/tray.rs`):** added `BAL`/`PS`/`SD`
+  `include_str!` embeds and match arms, following the existing pattern —
+  without them, tray labels would fall back to English for these locales.
+
 ## 2026-12-08 — 7 new locales added; ar/de/ur/hi reviewed (12 languages total)
 
 - **New locales (full 123-key translations from en.json):** Bengali (bn),

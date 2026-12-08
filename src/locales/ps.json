@@ -1,0 +1,155 @@
+{
+  "brand": {
+    "name": "Manzil",
+    "tagline": "NVIDIA → Claude Code"
+  },
+  "nav": {
+    "server": "سرور",
+    "settings": "ترتیبات",
+    "about": "په اړه",
+    "donate": "مرسته"
+  },
+  "status": {
+    "running": "چلېږي",
+    "stopped": "درېدلی"
+  },
+  "server": {
+    "title": "سرور",
+    "subtitle": "پراکسي چل کړئ او ژوندۍ لاګونه وګورئ.",
+    "setupWarning": "د پیل کولو دمخه خپل API key په {settingsLink} کې تنظیم کړئ او یو موډل وټاکئ.",
+    "start": "پراکسي پیل کړئ",
+    "starting": "پیلېږي…",
+    "stop": "ودروئ",
+    "configTitle": "ترتیب",
+    "listeningOn": "اورېدنه په",
+    "upstream": "پورتنۍ سرور",
+    "model": "موډل",
+    "smallModel": "کوچنی موډل",
+    "apiKey": "API key",
+    "notSelected": "— نه دی ټاکل شوی —",
+    "notSet": "نه دی ټاکل شوی",
+    "maxTokens": "د محصول اعظمي ټوکنونه",
+    "reasoningEffort": "د استدلال هڅه",
+    "notSent": "(نه دی استول شوی)",
+    "temperature": "تودوخه",
+    "clientDecides": "(کلائنټ پرېکړه کوي)",
+    "forceModel": "موډل جبري کړئ",
+    "debugLogs": "ډیبګ لاګونه",
+    "configNote": "یوازې API key او موډل بدلېدای شي. نور هر څه د جوړولو په وخت کې ثابت شوي دي."
+  },
+  "envSnippet": {
+    "title": "د Claude Code تنظیم",
+    "intro": "کله چې پراکسي چلېږي، په خپل ټرمینل کې:",
+    "copy": "کاپي",
+    "copied": "کاپي شو.",
+    "note": "`ANTHROPIC_API_KEY=\"\"` اړین دی — که نه، Claude Code پراکسي له پامه غورځوي او مستقیم Anthropic ته زنګ وهي."
+  },
+  "logs": {
+    "title": "لاګونه",
+    "filterAll": "ټول",
+    "filterInfo": "معلومات+",
+    "filterWarn": "خبرداري+",
+    "filterError": "یوازې تېروتنې",
+    "autoScroll": "خودکاره سکرول",
+    "clear": "پاک کړئ",
+    "emptyStopped": "پراکسي تر اوسه نه دی چلېدلی.",
+    "emptyFiltered": "په دې کچه هېڅ لاګ نشته."
+  },
+  "settings": {
+    "title": "ترتیبات",
+    "subtitle": "یوازې دا دوه شیان د تنظیم وړ دي — نور هر څه د جوړولو په وخت کې ثابت شوي دي.",
+    "loading": "لوډېږي…",
+    "apiKeyCardTitle": "د NVIDIA API key",
+    "apiKeyLabel": "API key",
+    "apiKeyHint": "build.nvidia.com → Account → API Keys. په یوه ځايي SQLite فایل کې ساتل کېږي (د اپ په ډېټا فولډر کې)، بې کوډه.",
+    "show": "وښایئ",
+    "hide": "پټ کړئ",
+    "modelCardTitle": "موډل",
+    "mainModelLabel": "اصلي موډل",
+    "smallModelLabel": "کوچنی / پس منظر موډل",
+    "smallModelHint": "Claude Code د کوچنیو کارونو لپاره د \"haiku\" موډل غواړي. خالي پرېږدئ ترڅو اصلي موډل وکارول شي.",
+    "infoBox": "**د Claude Code لپاره د موډل غوره کولو اصلي قاعده:** موډل باید د **فنکشن / ټول کالینګ** ملاتړ وکړي. د Claude Code هر عمل — د فایل لوستل، سمول، د bash چلول — یو ټول کال دی. بې ټول کالینګ څخه موډل یوازې خبرې کولی شي، عمل نه شي کولی. له همدې امله د *Recommended for Claude Code* ډله لومړی لیکل شوې ده. ایمبیډینګ، وینا، او د انځور جوړولو موډلونه وړ نه دي.",
+    "nodeCardTitle": "د Node رنټایم",
+    "nodeIntro": "اپ له ځان سره یو بنډل شوی Node راوړي — په دې حالت کې دا فیلډ **خالي** پرېږدئ، هېڅ شی نصبولو ته اړتیا نشته. یوازې هغه وخت یې ډک کړئ که تاسو یو ځانګړی/بل Node نسخه ته اړتیا لرئ.",
+    "nodePathLabel": "د خپل node لاره (اختیاري)",
+    "nodePathHint": "خالي پرېږدئ: بنډل شوی Node (که سټېج شوی وي) یا د PATH `node`. پراکسي Node 26+ ته اړتیا لري.",
+    "browse": "ولټوئ",
+    "check": "وګورئ",
+    "checking": "کتل کېږي…",
+    "save": "خوندي کړئ",
+    "saved": "خوندي شو.",
+    "languageCardTitle": "ژبه",
+    "languageLabel": "د انټرفېس ژبه",
+    "portCardTitle": "پورټ",
+    "portLabel": "ځايي پورټ",
+    "portHint": "اصلي {defaultPort} دی. که دا پورټ ستاسو په ماشین کې د بل څه لخوا کارول کېږي، بدل یې کړئ.",
+    "bundledFound": "✓ بنډل شوی Node وموندل شو ({filename}) — هېڅ شی نصبولو ته اړتیا نشته.",
+    "bundledMissing": "بنډل شوی Node سټېج شوی نه دی (تمه {filename}). د جوړولو دمخه `pnpm fetch:node` وچلوئ، یا لاندې یو خپل لاره ډکه کړئ ترڅو د سیسټم نصب شوی Node وکاروئ.",
+    "modelHint": "**{count}** تایید شوي موډلونه. دلته هر موډل د NVIDIA خپل کاري مثال پر وړاندې کتل شوی دی — هېڅ ژوندی کټلاګ اخیستل نه کېږي.",
+    "themeCardTitle": "د رنګ موضوع",
+    "themeHint": "په ټول اپ کې کارېدونکی اکسینټ رنګ وټاکئ.",
+    "autostartCardTitle": "پیل",
+    "autostartLabel": "کله چې زما کمپیوټر پیلېږي، Manzil پیل کړئ",
+    "autostartHint": "د سیسټم ټرې کې پټ پیلېږي — هر وخت یې د ټرې له آیکون څخه پرانیزئ."
+  },
+  "modelPicker": {
+    "selectPlaceholder": "— یو موډل وټاکئ —",
+    "savedGroup": "خوندي شوي"
+  },
+  "about": {
+    "title": "په اړه",
+    "subtitle": "د اپ معلومات او تازه معلومات.",
+    "version": "نسخه",
+    "homepage": "وېب پاڼه",
+    "checkUpdates": "تازه معلومات وګورئ",
+    "updateNote": "ستاسو براوزر پرانیزي ترڅو وروستۍ نسخه وګوري.",
+    "description": "Manzil Claude Code ته اجازه ورکوي چې د ځايي پراکسي له لارې د NVIDIA NIM موډلونه وکاروي — ستاسو له ماشین څخه هېڅ ډېټا نه وځي پرته له هغه موډل زنګونو څخه چې پخپله کېږي.",
+    "checking": "کتل کېږي…",
+    "upToDate": "تاسو په وروستۍ نسخه کې یاست.",
+    "updateAvailable": "تازه {version} شتون لري.",
+    "downloadInstall": "ډاونلوډ او نصب کړئ",
+    "installing": "ډاونلوډ او نصبېږي…",
+    "installed": "نصب شو — د پلي کولو لپاره بیا پیل کړئ.",
+    "restart": "اوس بیا پیل کړئ"
+  },
+  "donate": {
+    "title": "د Manzil ملاتړ وکړئ",
+    "subtitle": "د دې وړیا او ساتل شوي ساتلو کې مرسته وکړئ.",
+    "tabCrypto": "کرېپټو",
+    "tabOther": "نور",
+    "copyAddress": "پته کاپي کړئ",
+    "copied": "کاپي شو.",
+    "notConfigured": "تر اوسه نه دی تنظیم شوی",
+    "openLink": "پرانیستل",
+    "thankYou": "د دوامداره پراختیا د ملاتړ لپاره مننه!"
+  },
+  "mode": {
+    "label": "بڼه",
+    "light": "رڼا",
+    "dark": "تور",
+    "system": "سیسټم"
+  },
+  "contextMenu": {
+    "copy": "کاپي"
+  },
+  "themes": {
+    "green": "شين",
+    "blue": "آبي",
+    "indigo": "انډیګو",
+    "purple": "ارغواني",
+    "pink": "ګلابي",
+    "red": "سور",
+    "orange": "نارنجي",
+    "yellow": "ژیړ",
+    "teal": "ټیل",
+    "cyan": "سیان"
+  },
+  "sidebar": {
+    "collapse": "را ټول کړئ",
+    "expand": "پراخ کړئ"
+  },
+  "tray": {
+    "show": "Manzil وښایئ",
+    "quit": "Manzil وباسئ"
+  }
+}

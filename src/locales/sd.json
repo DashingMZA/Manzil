@@ -1,0 +1,155 @@
+{
+  "brand": {
+    "name": "Manzil",
+    "tagline": "NVIDIA → Claude Code"
+  },
+  "nav": {
+    "server": "سرور",
+    "settings": "سيٽنگون",
+    "about": "بابت",
+    "donate": "عطيو"
+  },
+  "status": {
+    "running": "هلي رهيو آهي",
+    "stopped": "روڪيل"
+  },
+  "server": {
+    "title": "سرور",
+    "subtitle": "پراکسي هلايو ۽ لائيو لاگز ڏسو۔",
+    "setupWarning": "شروع ڪرڻ کان پهرين {settingsLink} ۾ پنهنجي API key سيٽ ڪريو ۽ هڪ ماڊل چونڊيو۔",
+    "start": "پراکسي شروع ڪريو",
+    "starting": "شروع ٿي رهيو آهي…",
+    "stop": "روڪيو",
+    "configTitle": "ڪنفيگريشن",
+    "listeningOn": "ٻڌي رهيو آهي",
+    "upstream": "اپ اسٽريم",
+    "model": "ماڊل",
+    "smallModel": "ننڍو ماڊل",
+    "apiKey": "API key",
+    "notSelected": "— چونڊيل ناهي —",
+    "notSet": "سيٽ ناهي ٿيل",
+    "maxTokens": "وڌ ۾ وڌ آئوٽ پُٽ ٽوڪن",
+    "reasoningEffort": "ريزننگ جي ڪوشش",
+    "notSent": "(موڪليل ناهي)",
+    "temperature": "ٽيمپريچر",
+    "clientDecides": "(ڪلائنٽ فيصلو ڪري ٿو)",
+    "forceModel": "ماڊل فورس ڪريو",
+    "debugLogs": "ڊيبگ لاگز",
+    "configNote": "صرف API key ۽ ماڊل تبديل ڪري سگهجن ٿا. باقي سڀ ڪجهه بلڊ وقت تي مقرر ٿيل آهي۔"
+  },
+  "envSnippet": {
+    "title": "Claude Code سيٽ اپ",
+    "intro": "جڏهن پراکسي هلي رهي هجي، پنهنجي ٽرمينل ۾:",
+    "copy": "ڪاپي ڪريو",
+    "copied": "ڪاپي ٿي ويو۔",
+    "note": "`ANTHROPIC_API_KEY=\"\"` ضروري آهي — نه ته Claude Code پراکسي کي نظرانداز ڪري Anthropic کي سڌو ڪال ڪري ٿو۔"
+  },
+  "logs": {
+    "title": "لاگز",
+    "filterAll": "سڀ",
+    "filterInfo": "معلومات+",
+    "filterWarn": "خبرداريون+",
+    "filterError": "صرف غلطيون",
+    "autoScroll": "آٽو اسڪرول",
+    "clear": "صاف ڪريو",
+    "emptyStopped": "پراکسي اڃا هلايو نه ويو آهي۔",
+    "emptyFiltered": "هن سطح تي ڪو به لاگ ناهي۔"
+  },
+  "settings": {
+    "title": "سيٽنگون",
+    "subtitle": "صرف اهي ٻه شيون ترتيب ڏئي سگهجن ٿيون — باقي سڀ ڪجهه بلڊ وقت تي مقرر ٿيل آهي۔",
+    "loading": "لوڊ ٿي رهيو آهي…",
+    "apiKeyCardTitle": "NVIDIA API key",
+    "apiKeyLabel": "API key",
+    "apiKeyHint": "build.nvidia.com → Account → API Keys. مقامي SQLite فائل ۾ محفوظ ٿئي ٿي (ايپ جي ڊيٽا فولڊر ۾)، انڪرپٽ ٿيل ناهي۔",
+    "show": "ڏيکاريو",
+    "hide": "لڪايو",
+    "modelCardTitle": "ماڊل",
+    "mainModelLabel": "مکيه ماڊل",
+    "smallModelLabel": "ننڍو / پس منظر وارو ماڊل",
+    "smallModelHint": "Claude Code ننڍن ڪمن لاءِ \"haiku\" ماڊل گهري ٿو. مکيه ماڊل استعمال ڪرڻ لاءِ خالي ڇڏيو۔",
+    "infoBox": "**Claude Code لاءِ ماڊل چونڊڻ جو اصل اصول:** ماڊل ۾ **فنڪشن / ٽول ڪالنگ** جي سپورٽ هجڻ لازمي آهي. Claude Code جو هر عمل — فائل پڙهڻ، ان ۾ ترميم ڪرڻ، bash هلائڻ — هڪ ٽول ڪال آهي. ٽول ڪالنگ کان سواءِ ماڊل صرف ڳالهائي سگهي ٿو، عمل نٿو ڪري سگهي. ان ڪري *Recommended for Claude Code* گروپ سڀ کان پهرين ڏنل آهي. ايمبيڊنگ، اسپیچ، ۽ تصوير ٺاهڻ وارا ماڊل اهل ناهن۔",
+    "nodeCardTitle": "Node رن ٽائم",
+    "nodeIntro": "ايپ سان گڏ بنڊل ٿيل Node اچي ٿو — ان صورت ۾ هي فيلڊ **خالي** ڇڏيو، ڪجهه به انسٽال ڪرڻ جي ضرورت ناهي. صرف تڏهن ڀريو جڏهن توهان کي ڪو خاص/مختلف Node ورزن گهرجي۔",
+    "nodePathLabel": "ڪسٽم node پاٿ (اختياري)",
+    "nodePathHint": "خالي ڇڏيو: بنڊل ٿيل Node (جيڪڏهن اسٽيج ٿيل هجي) يا PATH جو `node`. پراکسي کي Node 26+ گهرجي۔",
+    "browse": "براؤز ڪريو",
+    "check": "چيڪ ڪريو",
+    "checking": "چيڪ ٿي رهيو آهي…",
+    "save": "محفوظ ڪريو",
+    "saved": "محفوظ ٿي ويو۔",
+    "languageCardTitle": "ٻولي",
+    "languageLabel": "انٽرفيس جي ٻولي",
+    "portCardTitle": "پورٽ",
+    "portLabel": "مقامي پورٽ",
+    "portHint": "ڊفالٽ {defaultPort} آهي. جيڪڏهن اهو پورٽ توهان جي مشين تي ڪنهن ٻي شيءِ پاران اڳ ۾ ئي استعمال ٿي رهيو هجي ته ان کي تبديل ڪريو۔",
+    "bundledFound": "✓ بنڊل ٿيل Node ملي ويو ({filename}) — ڪجهه به انسٽال ڪرڻ جي ضرورت ناهي۔",
+    "bundledMissing": "بنڊل ٿيل Node اسٽيج ٿيل ناهي (متوقع {filename}). بلڊ ڪرڻ کان پهرين `pnpm fetch:node` هلايو، يا سسٽم ۾ انسٽال ٿيل Node استعمال ڪرڻ لاءِ هيٺ ڪسٽم پاٿ ڀريو۔",
+    "modelHint": "**{count}** تصديق ٿيل ماڊل. هتي هر ماڊل NVIDIA جي پنهنجي ڪم ڪندڙ مثال سان چيڪ ٿيل آهي — ڪو به لائيو ڪيٽلاگ فيچ ناهي۔",
+    "themeCardTitle": "رنگن جي ٿيم",
+    "themeHint": "ايپ ۾ استعمال ٿيندڙ ايڪسينٽ رنگ چونڊيو۔",
+    "autostartCardTitle": "شروعات",
+    "autostartLabel": "جڏهن منهنجو ڪمپيوٽر شروع ٿئي ته Manzil لانچ ڪريو",
+    "autostartHint": "سسٽم ٽري ۾ لڪيل شروع ٿئي ٿو — ٽري آئڪن مان ڪنهن به وقت کولي سگهو ٿا۔"
+  },
+  "modelPicker": {
+    "selectPlaceholder": "— هڪ ماڊل چونڊيو —",
+    "savedGroup": "محفوظ ٿيل"
+  },
+  "about": {
+    "title": "بابت",
+    "subtitle": "ايپ جي معلومات ۽ اپڊيٽس۔",
+    "version": "ورزن",
+    "homepage": "ويب سائيٽ",
+    "checkUpdates": "اپڊيٽس چيڪ ڪريو",
+    "updateNote": "تازو ترين ورزن چيڪ ڪرڻ لاءِ توهان جو براؤزر کولي ٿو۔",
+    "description": "Manzil Claude Code کي مقامي پراکسي ذريعي NVIDIA NIM ماڊل استعمال ڪرڻ ڏئي ٿو — ماڊل ڪالن کان سواءِ توهان جي مشين مان ڪو به ڊيٽا ٻاهر نٿو وڃي۔",
+    "checking": "چيڪ ٿي رهيو آهي…",
+    "upToDate": "توهان تازو ترين ورزن تي آهيو۔",
+    "updateAvailable": "اپڊيٽ {version} دستياب آهي۔",
+    "downloadInstall": "ڊائون لوڊ ۽ انسٽال ڪريو",
+    "installing": "ڊائون لوڊ ۽ انسٽال ٿي رهيو آهي…",
+    "installed": "انسٽال ٿي ويو — لاڳو ڪرڻ لاءِ ٻيهر شروع ڪريو۔",
+    "restart": "هاڻي ٻيهر شروع ڪريو"
+  },
+  "donate": {
+    "title": "Manzil جي مدد ڪريو",
+    "subtitle": "ان کي مفت ۽ برقرار رکڻ ۾ مدد ڪريو۔",
+    "tabCrypto": "ڪرپٽو",
+    "tabOther": "ٻيو",
+    "copyAddress": "ايڊريس ڪاپي ڪريو",
+    "copied": "ڪاپي ٿي ويو۔",
+    "notConfigured": "اڃا سيٽ اپ ناهي ٿيل",
+    "openLink": "کوليو",
+    "thankYou": "مسلسل ترقي جي مدد لاءِ مهرباني!"
+  },
+  "mode": {
+    "label": "ظاهر",
+    "light": "روشن",
+    "dark": "اوندهو",
+    "system": "سسٽم"
+  },
+  "contextMenu": {
+    "copy": "ڪاپي ڪريو"
+  },
+  "themes": {
+    "green": "سائو",
+    "blue": "نيرو",
+    "indigo": "انڊيگو",
+    "purple": "جامني",
+    "pink": "گلابي",
+    "red": "ڳاڙهو",
+    "orange": "نارنگي",
+    "yellow": "پيلو",
+    "teal": "ٽيل",
+    "cyan": "سائن"
+  },
+  "sidebar": {
+    "collapse": "سميٽيو",
+    "expand": "وڌايو"
+  },
+  "tray": {
+    "show": "Manzil ڏيکاريو",
+    "quit": "Manzil بند ڪريو"
+  }
+}

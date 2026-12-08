@@ -27,6 +27,9 @@ const IT: &str = include_str!("../../src/locales/it.json");
 const JA: &str = include_str!("../../src/locales/ja.json");
 const PA: &str = include_str!("../../src/locales/pa.json");
 const PNB: &str = include_str!("../../src/locales/pnb.json");
+const BAL: &str = include_str!("../../src/locales/bal.json");
+const PS: &str = include_str!("../../src/locales/ps.json");
+const SD: &str = include_str!("../../src/locales/sd.json");
 const VI: &str = include_str!("../../src/locales/vi.json");
 const ZH: &str = include_str!("../../src/locales/zh.json");
 
@@ -43,6 +46,9 @@ fn locale_json(locale: &str) -> &'static str {
         "ja" => JA,
         "pa" => PA,
         "pnb" => PNB,
+        "bal" => BAL,
+        "ps" => PS,
+        "sd" => SD,
         "vi" => VI,
         "zh" => ZH,
         _ => EN,

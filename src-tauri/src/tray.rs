@@ -15,11 +15,11 @@ use tauri::{AppHandle, Manager, Wry};
 
 use crate::proxy;
 
-const EN: &str = include_str!("../../src/locales/en.json");
-const UR: &str = include_str!("../../src/locales/ur.json");
 const AR: &str = include_str!("../../src/locales/ar.json");
+const BAL: &str = include_str!("../../src/locales/bal.json");
 const BN: &str = include_str!("../../src/locales/bn.json");
 const DE: &str = include_str!("../../src/locales/de.json");
+const EN: &str = include_str!("../../src/locales/en.json");
 const FA: &str = include_str!("../../src/locales/fa.json");
 const FR: &str = include_str!("../../src/locales/fr.json");
 const HI: &str = include_str!("../../src/locales/hi.json");
@@ -27,16 +27,16 @@ const IT: &str = include_str!("../../src/locales/it.json");
 const JA: &str = include_str!("../../src/locales/ja.json");
 const PA: &str = include_str!("../../src/locales/pa.json");
 const PNB: &str = include_str!("../../src/locales/pnb.json");
-const BAL: &str = include_str!("../../src/locales/bal.json");
 const PS: &str = include_str!("../../src/locales/ps.json");
 const SD: &str = include_str!("../../src/locales/sd.json");
+const UR: &str = include_str!("../../src/locales/ur.json");
 const VI: &str = include_str!("../../src/locales/vi.json");
 const ZH: &str = include_str!("../../src/locales/zh.json");
 
 fn locale_json(locale: &str) -> &'static str {
     match locale {
-        "ur" => UR,
         "ar" => AR,
+        "bal" => BAL,
         "bn" => BN,
         "de" => DE,
         "fa" => FA,
@@ -46,9 +46,9 @@ fn locale_json(locale: &str) -> &'static str {
         "ja" => JA,
         "pa" => PA,
         "pnb" => PNB,
-        "bal" => BAL,
         "ps" => PS,
         "sd" => SD,
+        "ur" => UR,
         "vi" => VI,
         "zh" => ZH,
         _ => EN,

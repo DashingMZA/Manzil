@@ -1,8 +1,8 @@
-import en from "./en.json";
-import ur from "./ur.json";
 import ar from "./ar.json";
+import bal from "./bal.json";
 import bn from "./bn.json";
 import de from "./de.json";
+import en from "./en.json";
 import fa from "./fa.json";
 import fr from "./fr.json";
 import hi from "./hi.json";
@@ -10,18 +10,18 @@ import it from "./it.json";
 import ja from "./ja.json";
 import pa from "./pa.json";
 import pnb from "./pnb.json";
-import bal from "./bal.json";
 import ps from "./ps.json";
 import sd from "./sd.json";
+import ur from "./ur.json";
 import vi from "./vi.json";
 import zh from "./zh.json";
 
 export const locales = {
-  en,
-  ur,
   ar,
+  bal,
   bn,
   de,
+  en,
   fa,
   fr,
   hi,
@@ -29,9 +29,9 @@ export const locales = {
   ja,
   pa,
   pnb,
-  bal,
   ps,
   sd,
+  ur,
   vi,
   zh,
 } as const;
@@ -53,11 +53,11 @@ export const RTL_LOCALES = new Set<LocaleCode>([
 
 /** Each language's name in its own script — for the dropdown. */
 export const LOCALE_NAMES: Record<LocaleCode, string> = {
-  en: "English",
-  ur: "اردو",
   ar: "العربية",
+  bal: "بلوچی",
   bn: "বাংলা",
   de: "Deutsch",
+  en: "English",
   fa: "فارسی",
   fr: "Français",
   hi: "हिन्दी",
@@ -65,9 +65,9 @@ export const LOCALE_NAMES: Record<LocaleCode, string> = {
   ja: "日本語",
   pa: "ਪੰਜਾਬੀ",
   pnb: "پنجابی",
-  bal: "بلوچی",
   ps: "پښتو",
   sd: "سنڌي",
+  ur: "اردو",
   vi: "Tiếng Việt",
   zh: "中文",
 };

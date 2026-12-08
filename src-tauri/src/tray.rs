@@ -16,17 +16,31 @@ use tauri::{AppHandle, Manager, Wry};
 use crate::proxy;
 
 const EN: &str = include_str!("../../src/locales/en.json");
-const UR: &str = include_str!("../../src/locales/ur.json");
-const DE: &str = include_str!("../../src/locales/de.json");
 const AR: &str = include_str!("../../src/locales/ar.json");
+const HI: &str = include_str!("../../src/locales/bn.json");
+const DE: &str = include_str!("../../src/locales/de.json");
+const HI: &str = include_str!("../../src/locales/fa.json");
+const HI: &str = include_str!("../../src/locales/fr.json");
 const HI: &str = include_str!("../../src/locales/hi.json");
+const HI: &str = include_str!("../../src/locales/it.json");
+const HI: &str = include_str!("../../src/locales/ja.json");
+const UR: &str = include_str!("../../src/locales/ur.json");
+const HI: &str = include_str!("../../src/locales/vi.json");
+const HI: &str = include_str!("../../src/locales/zh.json");
 
 fn locale_json(locale: &str) -> &'static str {
     match locale {
-        "ur" => UR,
-        "de" => DE,
         "ar" => AR,
+        "bn" => BN,
+        "de" => DE,
+        "fa" => FA,
+        "fr" => FR,
         "hi" => HI,
+        "it" => IT,
+        "ja" => JA,
+        "ur" => UR,
+        "vi" => VI,
+        "zh" => ZH,
         _ => EN,
     }
 }

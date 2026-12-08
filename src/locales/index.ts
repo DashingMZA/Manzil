@@ -1,17 +1,17 @@
+import en from "./en.json";
+import ur from "./ur.json";
 import ar from "./ar.json";
 import bn from "./bn.json";
 import de from "./de.json";
-import en from "./en.json";
 import fa from "./fa.json";
 import fr from "./fr.json";
 import hi from "./hi.json";
 import it from "./it.json";
 import ja from "./ja.json";
-import ur from "./ur.json";
 import vi from "./vi.json";
 import zh from "./zh.json";
 
-export const locales = { en, ur, de, ar, hi, bn, fa, fr, it, ja, zh, vi } as const;
+export const locales = { en, ur, ar, bn, de, fa, fr, hi, it, ja, vi, zh } as const;
 
 export type LocaleCode = keyof typeof locales;
 
@@ -24,16 +24,16 @@ export const RTL_LOCALES = new Set<LocaleCode>(["ur", "ar", "fa"]);
 export const LOCALE_NAMES: Record<LocaleCode, string> = {
   en: "English",
   ur: "اردو",
-  de: "Deutsch",
   ar: "العربية",
-  hi: "हिन्दी",
   bn: "বাংলা",
+  de: "Deutsch",
   fa: "فارسی",
   fr: "Français",
+  hi: "हिन्दी",
   it: "Italiano",
   ja: "日本語",
-  zh: "中文",
   vi: "Tiếng Việt",
+  zh: "中文",
 };
 
 export function isLocaleCode(value: string): value is LocaleCode {

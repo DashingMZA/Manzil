@@ -10,6 +10,21 @@ short bullets. No full paragraphs.
 
 ---
 
+## 2026-12-08 — RELEASES.md corrected: releases v1.0.6–v1.0.8 do exist
+
+- **Correction:** RELEASES.md claimed "No release has been published
+  yet" and "no git tags" — wrong. GitHub has 3 published releases
+  (v1.0.6 2026-10-13, v1.0.7 2026-11-23, v1.0.8 2026-12-08, 17 assets
+  each) and tags v1.0.0–v1.0.8. The earlier check only looked at the local
+  clone, which had no tags fetched. Lesson: verify releases/tags via the
+  GitHub API, never from the local clone alone.
+- **Release history section rewritten** with a real release table
+  (version, published date, tag commit, what shipped) and exact dates on
+  the version sections.
+- **Shipped v1.0.8 has 13 models, not 16:** the 3 safety classifiers were
+  removed before the v1.0.8 tag (`6050e28`). The GitHub release notes
+  still say 16 — that text is stale.
+
 ## 2026-12-08 — release.yml translated to English
 
 - **`.github/workflows/release.yml` fully English now** (comments, step text,

@@ -98,30 +98,24 @@ soon as it is published:
 **Current version: 1.0.8** — in `package.json`, `src-tauri/tauri.conf.json`
 and `src-tauri/Cargo.toml` (all three agree).
 
-**No release has been published yet.** There are no git tags in this repo,
-so the tag-driven release workflow (`.github/workflows/release.yml`) has
-never run. The first release will be created when a tag starting with `v`
-(e.g. `v1.0.8`) is pushed.
+**Three releases are published on GitHub** — v1.0.6, v1.0.7 and v1.0.8
+([Releases](https://github.com/DashingMZA/Manzil/releases)). Each one
+ships 17 assets: `latest.json` (auto-updater manifest), Windows
+`_x64-setup.exe` + `_x64_en-US.msi`, macOS `.dmg` for Intel and Apple
+Silicon, Linux `.AppImage` / `.deb` / `.rpm`, plus `.sig` signatures.
+Tags exist for v1.0.0 – v1.0.8; v1.0.0 – v1.0.5 have tags but no GitHub
+Release page.
 
 Version numbering: **sequential patch bumps** — 1.0.1, 1.0.2, 1.0.3 ... On
 every release, keep the version exactly the same in all three files
 (`package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`) and
 bump it by 1.
 
-The table below is built only from the verifiable git history (21 commits,
-2026-12-05 to 2026-12-08; `git log --format='%h %ad %s' --date=short`).
-Nothing here is a published release — these are the commits that make up
-the current, untagged state.
-
-| Date       | Version / commit                                      | What changed                                                                                                                                                                |
-| ---------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-05 | `a106e44`                                             | Merge Dependabot PR #9 (minimatch 11.0.10)                                                                                                                                  |
-| 2026-12-05 | `96d9b9a` (prepared as v1.0.9)                        | NVIDIA model catalog refresh: 20 → 16 models; default model `moonshotai/kimi-k3` → `moonshotai/kimi-k3.1-pro`                                                               |
-| 2026-12-05 | `a8f701f`, `99f5732`, `c628de2`, `0b13a37`, `46c366c` | Locale updates (en, ur, hi, de, ar)                                                                                                                                         |
-| 2026-12-05 | `18af1e6`, `92478f6`, `496dff4`, `7bbd21a`            | CI fixes: run `lint` + `typecheck` instead of the missing `test:unit`; fetch the Node sidecar before `cargo test`. CI verified green (run 47546400446, on commit `7bbd21a`) |
-| 2026-12-08 | `4dfba70`, `08d4375`                                  | Removed unused safety-classifier model configuration; model catalog 16 → **13 models**                                                                                      |
-| 2026-12-08 | `9b69083`, `6256ac6`, `5e1d261`, `6050e28`            | Version set to **1.0.8** (downgraded from 1.0.9) in `package.json`, `Cargo.toml` and `tauri.conf.json`                                                                      |
-| 2026-12-08 | `bb4a672`                                             | `RELEASES.md` update (current tip)                                                                                                                                          |
+| Version | Published  | Tag commit | What shipped                                                                                                              |
+| ------- | ---------- | ---------- | ------------------------------------------------------------------------------------------------------------------------- |
+| v1.0.8  | 2026-12-08 | `6050e28`  | Model catalog refresh (20 → 16 on Dec 5, then trimmed to **13** before the tag); default model `moonshotai/kimi-k3.1-pro` |
+| v1.0.7  | 2026-11-23 | `1490fd9`  | 20-model catalog, bundled Node sidecar, 5 languages, auto-update (see the release notes on GitHub)                        |
+| v1.0.6  | 2026-10-13 | `1ada61c`  | macOS Intel build fix (Node sidecar target); 20-model catalog                                                             |
 
 ### 2026-12-08 — catalog trimmed to 13 models, version back to 1.0.8
 
@@ -134,7 +128,7 @@ the current, untagged state.
 - The version was downgraded from 1.0.9 to **1.0.8** (`6256ac6`) and synced
   across `package.json`, `Cargo.toml` and `tauri.conf.json`.
 
-### v1.0.8 — 2026
+### v1.0.8 — 2026-12-08 (published, 17 assets)
 
 - **Model catalog refresh (NVIDIA, verified 2026-12-05):** checked
   `build.nvidia.com/models` (93 models) + `integrate.api.nvidia.com/v1/models`
@@ -159,9 +153,12 @@ the current, untagged state.
   has an old model saved (`kimi-k3` or any other removed model) must pick a
   model again in Settings
 - The README's model list / overrides section was also synced to the
-  16-model catalog
+  catalog (16 models at the time of the refresh; **13 in the shipped
+  v1.0.8** — the 3 safety classifiers were removed on 2026-12-08,
+  `4dfba70` / `08d4375`, before the v1.0.8 tag `6050e28`. The release
+  notes on GitHub still say 16 — that text is stale.)
 
-### v1.0.6 — 2026
+### v1.0.6 — 2026-10-13 (published, 17 assets)
 
 - **macOS Intel (`x86_64-apple-darwin`) build fix:** `build.rs` would stop
   ("resource path `binaries/node-x86_64-apple-darwin` doesn't exist").
@@ -174,7 +171,7 @@ the current, untagged state.
   versions (new dependency versions, the real updater pubkey, publisher
   `cSofts`, the workflow's `contents: write` permission)
 
-### v1.0.5 — 2026
+### v1.0.5 — 2026-10-12 (tag only, no Release page)
 
 - **The real fix for the crate/npm version mismatch:** last time,
   `~2.4`/`~2.6` were pinned by hand in Cargo.toml — the wrong approach,
@@ -185,7 +182,7 @@ the current, untagged state.
   themselves, there is a separate step in CI, or run `pnpm sync:tauri` by hand
 - The hand-pinned comments were removed from Cargo.toml
 
-### v1.0.4 — 2026
+### v1.0.4 — 2026-10-12 (tag only, no Release page)
 
 - **CI (all three platforms):** `tauri build` stopped on version mismatches
   between Rust crates and NPM packages (`tauri-plugin-shell` crate 2.5.0 vs
@@ -198,7 +195,7 @@ the current, untagged state.
 - The old `pnpm-lock.yaml` was removed from the zip (it did not match your
   `package.json`) — keep your own lockfile in the repo
 
-### v1.0.3 — 2026
+### v1.0.3 — 2026-10-12 (tag only, no Release page)
 
 GitHub Actions release build failures fixed on all three platforms:
 
@@ -209,7 +206,7 @@ GitHub Actions release build failures fixed on all three platforms:
 - **Windows:** `renameSync` in `scripts/fetch-node.mjs` failed with `EXDEV`
   across drives (temp `C:` vs repo `D:`) — now `copyFileSync`
 
-### v1.0.2 — 2026
+### v1.0.2 — 2026-10-12 (tag only, no Release page)
 
 - The window now always appears immediately on launch (shown from the Rust
   side in `setup()`) — before, it sometimes went only to the tray
@@ -226,7 +223,7 @@ GitHub Actions release build failures fixed on all three platforms:
   (see `.env.example`)
 - Bundle identifier: `com.csofts.manzil`
 
-### v1.0.1 — 2026
+### v1.0.1 — 2026-10-12 (tag only, no Release page)
 
 First release.
 

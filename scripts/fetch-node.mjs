@@ -21,7 +21,7 @@ import os from "node:os";
 
 // LTS version — proxy.js sirf Node 26+ ka built-in `fetch` maangta hai, is
 // se zyada kuch nahi. Badalna ho to bas ye string badal dein.
-const NODE_VERSION = "26.14.0";
+const NODE_VERSION = "26.15.1";
 
 const PLATFORM_MAP = {
   "win32-x64": {
